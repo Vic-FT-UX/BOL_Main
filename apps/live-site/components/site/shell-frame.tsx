@@ -226,7 +226,11 @@ function ShellChrome({
                   <CasinoSubNav glass sticky={false} motion />
                 ) : null}
                 {showAccountNav ? <AccountSubNav /> : null}
-                {showSportsNav && !showCasinoNav && !showAccountNav ? (
+                {showSportsNav &&
+                !showCasinoNav &&
+                !showAccountNav &&
+                !pathname.startsWith("/sports/horse-racing") &&
+                !skeletonPath.startsWith("/sports/horse-racing") ? (
                   <SportsSubNav />
                 ) : null}
               </>

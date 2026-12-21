@@ -1,19 +1,60 @@
 'use client'
 
 import Link from 'next/link'
-import { yorkPhoto } from './holt-photos'
 
 const RACES = [
-  { meeting: 'York', note: 'The afternoon card', href: '/sports/horse-racing', position: '42% 48%' },
-  { meeting: 'Cheltenham', note: 'National Hunt', href: '/sports/horse-racing', position: '62% 40%' },
-  { meeting: 'Ascot', note: 'Flat racing', href: '/sports/horse-racing', position: '28% 55%' },
+  {
+    meeting: 'York',
+    note: 'The afternoon card',
+    href: '/sports/horse-racing',
+    photo: '/shell/auth/club/york-winning-post.jpg',
+    position: '48% 42%',
+  },
+  {
+    meeting: 'Aintree',
+    note: 'Watching the National',
+    href: '/sports/horse-racing',
+    photo: '/shell/auth/club/grand-national.jpg',
+    position: '50% 62%',
+  },
+  {
+    meeting: 'Ascot',
+    note: 'The dressed enclosure',
+    href: '/sports/horse-racing',
+    photo: '/shell/auth/club/ladies-day.jpg',
+    position: '50% 38%',
+  },
 ] as const
 
 const TABLES = [
-  { name: 'Roulette', note: 'European wheel', href: '/casino/table-games', img: '/games/originals/roulette.png' },
-  { name: 'Blackjack', note: 'Classic tables', href: '/casino/table-games', img: '/games/originals/blackjack.png' },
-  { name: 'Baccarat', note: 'Punto banco', href: '/casino/live', img: '/games/originals/baccarat.png' },
-  { name: 'Poker', note: 'The card room', href: '/poker', img: '/games/originals/video-poker.png' },
+  {
+    name: 'Roulette',
+    note: 'European wheel',
+    href: '/casino/table-games',
+    img: '/shell/auth/club/roulette-wheel.jpg',
+    photo: true,
+  },
+  {
+    name: 'Blackjack',
+    note: 'Classic tables',
+    href: '/casino/table-games',
+    img: '/games/originals/blackjack.png',
+    photo: false,
+  },
+  {
+    name: 'Baccarat',
+    note: 'Punto banco',
+    href: '/casino/live',
+    img: '/games/originals/baccarat.png',
+    photo: false,
+  },
+  {
+    name: 'Poker',
+    note: 'The card room',
+    href: '/poker',
+    img: '/shell/auth/club/roulette-table.jpg',
+    photo: true,
+  },
 ] as const
 
 /** Club home: racing first, then the British tables. */
@@ -37,7 +78,7 @@ export function HoltHome() {
         <div className="holt-race-grid">
           {RACES.map((race) => (
             <Link key={race.meeting} href={race.href} className="holt-race-card">
-              <img src={yorkPhoto} alt="" style={{ objectPosition: race.position }} />
+              <img src={race.photo} alt="" style={{ objectPosition: race.position }} />
               <span>
                 <strong>{race.meeting}</strong>
                 <em>{race.note}</em>
@@ -55,7 +96,7 @@ export function HoltHome() {
         <div className="holt-table-grid">
           {TABLES.map((table) => (
             <Link key={table.name} href={table.href} className="holt-table-card">
-              <img src={table.img} alt="" />
+              <img src={table.img} alt="" className={table.photo ? 'holt-table-photo' : undefined} />
               <strong>{table.name}</strong>
               <em>{table.note}</em>
             </Link>

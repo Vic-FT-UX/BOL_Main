@@ -11,6 +11,14 @@ export default function Page({ params }: { params: { sport: string; eventId: str
   const sport = V5_SPORT_SLUGS[params.sport]
   if (!sport) notFound()
   const eventId = decodeURIComponent(params.eventId)
+  /* A race from the club card opens the race itself. */
+  if (sport === 'horse-racing') {
+    return (
+      <ShellFrame>
+        <ComboEventPage sport={sport} eventId={eventId} />
+      </ShellFrame>
+    )
+  }
   return (
     <ShellFrame>
       <V5Switch initial={serverSiteVersion()} v5={<ComboEventPage sport={sport} eventId={eventId} />}>

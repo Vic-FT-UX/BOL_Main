@@ -220,6 +220,9 @@ export function navForPathname(
 }
 
 export function headerItemActive(label: string, pathname: string) {
+  if (label === "Racing") return pathname.startsWith("/sports/horse-racing");
+  if (label === "Tables") return pathname.startsWith("/casino");
+  if (label === "Notices") return pathname.startsWith("/promotions");
   if (label === "Casino") return pathname.startsWith("/casino");
   if (label === "Sports") return pathname.startsWith("/sports");
   if (label === "Live Betting") return false;
@@ -231,6 +234,12 @@ export function headerItemActive(label: string, pathname: string) {
 
 export function chipItemActive(label: string, pathname: string) {
   if (label === "Home") return pathname === "/";
+  if (label === "Racing") return pathname.startsWith("/sports/horse-racing");
+  if (label === "Tables") {
+    return pathname.startsWith("/casino") && !pathname.startsWith("/casino/live");
+  }
+  if (label === "Live tables") return pathname.startsWith("/casino/live");
+  if (label === "Notices") return pathname.startsWith("/promotions");
   /* Mobile chips: Casino and Live Casino are mutually exclusive. */
   if (label === "Casino") {
     return (

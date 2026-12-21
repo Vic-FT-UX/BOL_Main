@@ -383,9 +383,11 @@ export const V5_SPORTS: SportDef[] = [
     clocks: ['Off · 2f to go', 'Off · 4f to go'],
     times: ['12:45 PM', '1:20 PM', '1:55 PM', '2:30 PM', '3:05 PM', '3:40 PM'],
     leagues: [
-      { name: 'Kempton Park', logo: ICON('Horse-Racing-101.svg'), games: 5, venue: 'Kempton Park' },
-      { name: 'Aqueduct', logo: ICON('Horse-Racing-101.svg'), games: 4, venue: 'Aqueduct' },
-      { name: 'Flemington', logo: ICON('Horse-Racing-101.svg'), games: 3, venue: 'Flemington' },
+      { name: 'York', logo: ICON('Horse-Racing-101.svg'), games: 5, venue: 'York' },
+      { name: 'Aintree', logo: ICON('Horse-Racing-101.svg'), games: 4, venue: 'Aintree' },
+      { name: 'Ascot', logo: ICON('Horse-Racing-101.svg'), games: 4, venue: 'Ascot' },
+      { name: 'Cheltenham', logo: ICON('Horse-Racing-101.svg'), games: 3, venue: 'Cheltenham' },
+      { name: 'Kempton Park', logo: ICON('Horse-Racing-101.svg'), games: 3, venue: 'Kempton Park' },
     ],
   },
   {
@@ -1667,7 +1669,9 @@ const FUTURE_SEEDS: FutureSeed[] = [
   { sport: 'boxing', key: 'wba', title: 'Heavyweight Champion at Year End', league: 'WBA World Title', logo: '/banners/sports_league/wba.svg', names: people('boxing-WBA World Title', 6) },
   { sport: 'golf', key: 'pga', title: 'Coastal Pines Classic — Winner', league: 'PGA Tour', logo: '/banners/sports_league/pga.svg', names: people('golf-PGA Tour', 12) },
   { sport: 'golf', key: 'dp', title: 'Desert Links Championship — Winner', league: 'DP World Tour', logo: ICON('Golf.svg'), names: people('golf-DP World Tour', 10) },
-  { sport: 'horse-racing', key: 'derby', title: 'Spring Derby 2027 — Winner', league: 'Kempton Park', logo: ICON('Horse-Racing-101.svg'), names: horses('derby-2027', 10) },
+  { sport: 'horse-racing', key: 'derby', title: 'The Derby 2027 — Winner', league: 'Ascot', logo: ICON('Horse-Racing-101.svg'), names: horses('derby-2027', 10) },
+  { sport: 'horse-racing', key: 'national', title: 'Grand National 2027 — Winner', league: 'Aintree', logo: ICON('Horse-Racing-101.svg'), names: horses('national-2027', 12) },
+  { sport: 'horse-racing', key: 'gold-cup', title: 'Cheltenham Gold Cup 2027 — Winner', league: 'Cheltenham', logo: ICON('Horse-Racing-101.svg'), names: horses('gold-cup-2027', 10) },
   { sport: 'lacrosse', key: 'nll', title: 'NLL Champion 2027', league: 'NLL', logo: ICON('lacrosse.svg'), names: ['Buffalo Bandits', 'Toronto Rock', 'Colorado Mammoth', 'Calgary Roughnecks', 'San Diego Seals', 'Albany FireWolves'] },
   { sport: 'pool', key: 'mosconi', title: 'Mosconi Cup Winner', league: 'Mosconi Cup', logo: ICON('pool.svg'), names: ['Team Europe', 'Team USA'] },
   { sport: 'rugby', key: '6n', title: 'Six Nations 2027', league: 'Autumn Nations Series', logo: ICON('rugby.svg'), names: ['Ireland', 'France', 'England', 'Scotland', 'Wales', 'Italy'] },
@@ -1784,8 +1788,10 @@ const LEAGUE_COUNTRY: Record<string, string> = {
   SuperLega: 'Italy',
   PlusLiga: 'Poland',
   'Kempton Park': 'England',
-  Aqueduct: 'USA',
-  Flemington: 'Australia',
+  York: 'England',
+  Aintree: 'England',
+  Ascot: 'England',
+  Cheltenham: 'England',
 }
 
 /** Country (or region) a league belongs to — drives the league menu's groups. */

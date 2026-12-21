@@ -5,6 +5,7 @@ import { ComboSportsPage } from '@/components/lumen/v5/combo-sports-page'
 import { V5Switch } from '@/components/lumen/v5/v5-switch'
 import { serverSiteVersion } from '@/lib/lumen/site-version-server'
 import { V5_SPORT_SLUGS } from '@/lib/lumen/v5-sport-slugs'
+import { HoltRacing } from '@/components/site/holt-racing'
 
 /**
  * Every other sport in the side nav (basketball, hockey, tennis, golf, racing…).
@@ -17,6 +18,7 @@ export default function Page({ params }: { params: { sport: string } }) {
   if (sport === 'horse-racing') {
     return (
       <ShellFrame>
+        <HoltRacing />
         <ComboSportsPage sport={sport} />
       </ShellFrame>
     )

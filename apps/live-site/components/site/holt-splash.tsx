@@ -65,7 +65,7 @@ export function HoltSplash() {
   return createPortal(
     <div className="holt-splash" data-holt-splash="">
       <img
-        src="/shell/auth/club/club-wood.jpg"
+        src="/shell/auth/club/club-library.jpg"
         alt=""
         className="holt-splash-photo"
       />
@@ -111,7 +111,7 @@ export function HoltSplash() {
                   autoFocus
                 />
               </label>
-              {error ? <p className="holt-error">{error}</p> : null}
+              {error ? <p className="holt-error" role="alert">{error}</p> : null}
               <button type="submit" className="holt-primary">
                 Enter
               </button>
@@ -168,7 +168,7 @@ export function HoltSplash() {
                   autoComplete="tel"
                 />
               </label>
-              {introError ? <p className="holt-error">{introError}</p> : null}
+              {introError ? <p className="holt-error" role="alert">{introError}</p> : null}
               <button type="submit" className="holt-primary">
                 Submit the request
               </button>
@@ -183,7 +183,7 @@ export function HoltSplash() {
 
           {view === 'received' ? (
             <div>
-              <p className="holt-kicker">Request received</p>
+              <p className="holt-kicker holt-ok">Request received</p>
               <h1 id="holt-card-title">The house will be in touch</h1>
               <p className="holt-disclaimer">
                 Thank you, {intro.name.trim()}. The committee will consider the introduction

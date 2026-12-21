@@ -12,10 +12,14 @@ html[data-club='holt'][data-brand='betonline'] {
   --secondary: #e7dccb;
   --secondary-foreground: #1c1914;
   --muted: #e7dccb;
-  --muted-foreground: #5c5348;
+  --muted-foreground: #3f362c;
   --accent: #e4d3b4;
   --accent-foreground: #1c1914;
-  --border: #d8cbb8;
+  --border: #a89274;
+  --success: #1b6b38;
+  --success-foreground: #f7f1e6;
+  --destructive: #9b2335;
+  --destructive-foreground: #f7f1e6;
   --input: #d8cbb8;
   --ring: #3c2c1e;
   --header-inverted: #2a2118;
@@ -37,10 +41,14 @@ html.dark[data-club='holt'][data-brand='betonline'] {
   --secondary: #2c241c;
   --secondary-foreground: #f3eadc;
   --muted: #2c241c;
-  --muted-foreground: #d8cbb8;
+  --muted-foreground: #eadfce;
   --accent: #3a2e24;
   --accent-foreground: #f3eadc;
-  --border: rgba(216, 203, 184, 0.28);
+  --border: rgba(232, 214, 186, 0.46);
+  --success: #8fdfae;
+  --success-foreground: #102016;
+  --destructive: #ffb3bc;
+  --destructive-foreground: #2a1014;
   --input: rgba(216, 203, 184, 0.28);
   --ring: #c4a574;
   --header-inverted: #16110e;
@@ -106,12 +114,12 @@ html:not(.dark) .holt-splash {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% 48%;
-  opacity: 0.28;
+  object-position: 18% 72%;
+  opacity: 0.52;
 }
 
 html:not(.dark) .holt-splash-photo {
-  opacity: 0.34;
+  opacity: 0.62;
 }
 
 .holt-splash-wash {
@@ -124,8 +132,8 @@ html:not(.dark) .holt-splash-photo {
 
 html:not(.dark) .holt-splash-wash {
   background:
-    linear-gradient(90deg, rgba(243, 238, 230, 0.55), rgba(232, 214, 186, 0.28) 52%, rgba(62, 42, 28, 0.22)),
-    linear-gradient(180deg, rgba(243, 238, 230, 0.12), rgba(62, 42, 28, 0.16));
+    linear-gradient(90deg, rgba(243, 238, 230, 0.42), rgba(232, 214, 186, 0.16) 52%, rgba(62, 42, 28, 0.18)),
+    linear-gradient(180deg, rgba(243, 238, 230, 0.08), rgba(62, 42, 28, 0.12));
 }
 
 .holt-theme {
@@ -277,12 +285,39 @@ html:not(.dark) .holt-primary {
 }
 
 html:not(.dark) .holt-disclaimer {
-  color: #5c5348;
+  color: #3f362c;
 }
 
 .holt-error {
   margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--destructive) 55%, transparent);
+  border-left: 3px solid var(--destructive);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--destructive) 14%, #fffdf8);
+  color: #7a1828;
   font-size: 13px;
+  font-weight: 600;
+}
+
+html.dark .holt-error {
+  background: color-mix(in srgb, var(--destructive) 18%, #241c16);
+  color: #ffd0d6;
+}
+
+.holt-ok {
+  color: #1b6b38;
+  font-weight: 600;
+}
+
+html.dark .holt-ok {
+  color: #b7f0cc;
+}
+
+html[data-club='holt']:not(.dark) header nav a[data-state='active'],
+html[data-club='holt']:not(.dark) header nav button[data-state='active'] {
+  background: #e4d3b4 !important;
+  color: #1c1914 !important;
 }
 
 .holt-home {
@@ -381,6 +416,182 @@ html:not(.dark) .holt-disclaimer {
   width: 72px;
   height: 72px;
   object-fit: contain;
+}
+
+.holt-table-card img.holt-table-photo {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+
+.holt-racing {
+  padding: 28px 24px 8px;
+  color: var(--foreground);
+}
+
+.holt-racing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.9fr);
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.holt-racing-hero img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.holt-racing-hero h1,
+.holt-meeting-card strong {
+  font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
+  font-weight: 400;
+}
+
+.holt-racing-hero h1 {
+  margin: 8px 0 10px;
+  font-size: 36px;
+}
+
+.holt-racing-hero p,
+.holt-racing-note {
+  color: var(--muted-foreground);
+}
+
+.holt-racing-hero a,
+.holt-racing-note a {
+  color: var(--foreground);
+}
+
+.holt-meeting-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.holt-meeting-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.holt-racing-jump {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.holt-going {
+  margin-top: 28px;
+}
+
+.holt-going-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.holt-going-list a {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.holt-going-list time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.holt-going-list em,
+.holt-going-list small {
+  color: var(--muted-foreground);
+  font-style: normal;
+  font-size: 13px;
+}
+
+.holt-going-list em {
+  display: block;
+  margin-top: 2px;
+}
+
+html[data-club='holt']:not(.dark) .shell-scroll {
+  scrollbar-color: rgba(60, 44, 30, 0.38) transparent;
+}
+
+html[data-club='holt']:not(.dark) .shell-scroll::-webkit-scrollbar-thumb {
+  background: rgba(60, 44, 30, 0.38);
+}
+
+html[data-club='holt'] .text-success {
+  color: var(--success) !important;
+}
+
+html[data-club='holt'] .text-destructive {
+  color: var(--destructive) !important;
+}
+
+.holt-meeting-card img {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+}
+
+.holt-meeting-card span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+}
+
+.holt-meeting-card em,
+.holt-meeting-card small {
+  color: var(--muted-foreground);
+  font-style: normal;
+  font-size: 13px;
+}
+
+.holt-racing-note {
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .holt-racing-hero,
+  .holt-meeting-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .holt-racing-hero img {
+    height: 200px;
+  }
+
+  .holt-going-list a {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+
+  .holt-going-list small {
+    grid-column: 2;
+  }
 }
 
 @media (max-width: 860px) {

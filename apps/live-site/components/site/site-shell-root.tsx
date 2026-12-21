@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { ShellProvider } from './shell-context'
 import { VipLevelUpModal } from './vip-level-up-modal'
 import { HoltSplash } from './holt-splash'
+import { HoltRouteWarmup } from './holt-route-warmup'
 
 /**
  * One ShellProvider for the whole live site — survives soft-nav between
@@ -15,6 +16,7 @@ export function SiteShellRoot({ children }: { children: ReactNode }) {
   return (
     <ShellProvider>
       {children}
+      <HoltRouteWarmup />
       <HoltSplash />
       <VipLevelUpModal />
     </ShellProvider>

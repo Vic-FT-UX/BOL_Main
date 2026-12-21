@@ -5,6 +5,8 @@ import { useEffect } from 'react'
 const BOOT_ID = 'site-boot-loader'
 /** At least two full logo loops (duration 2400ms each). */
 const BOOT_MIN_MS = 4800
+/** The club mark needs no logo loop. A long hold made every arrival feel late. */
+const CLUB_BOOT_MIN_MS = 280
 
 /**
  * Removes the static `#site-boot-loader` after first paint.
@@ -31,11 +33,12 @@ export function SiteArrivalLoader() {
     const started = performance.now()
     let finished = false
     let dismissTimer = 0
+    const minMs = document.documentElement.dataset.club === 'holt' ? CLUB_BOOT_MIN_MS : BOOT_MIN_MS
 
     const finish = () => {
       if (finished) return
       finished = true
-      const wait = Math.max(0, BOOT_MIN_MS - (performance.now() - started))
+      const wait = Math.max(0, minMs - (performance.now() - started))
       dismissTimer = window.setTimeout(() => {
         el.classList.add('is-exiting')
         el.style.opacity = '0'
@@ -51,7 +54,7 @@ export function SiteArrivalLoader() {
     } else {
       window.addEventListener('load', finish, { once: true })
     }
-    const safety = window.setTimeout(finish, BOOT_MIN_MS + 3000)
+    const safety = window.setTimeout(finish, minMs + 3000)
 
     return () => {
       window.removeEventListener('load', finish)
