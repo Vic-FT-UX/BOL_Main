@@ -15,7 +15,9 @@ export default function Page({ params }: { params: { sport: string; eventId: str
   if (sport === 'horse-racing') {
     return (
       <ShellFrame>
-        <ComboEventPage sport={sport} eventId={eventId} />
+        <div className="holt-book">
+          <ComboEventPage sport={sport} eventId={eventId} />
+        </div>
       </ShellFrame>
     )
   }

@@ -19,7 +19,9 @@ export default function Page({ params }: { params: { sport: string } }) {
     return (
       <ShellFrame>
         <HoltRacing />
-        <ComboSportsPage sport={sport} />
+        <div className="holt-book">
+          <ComboSportsPage sport={sport} />
+        </div>
       </ShellFrame>
     )
   }

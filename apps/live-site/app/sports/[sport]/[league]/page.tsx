@@ -14,7 +14,9 @@ export default function Page({ params }: { params: { sport: string; league: stri
   if (sport === 'horse-racing') {
     return (
       <ShellFrame>
-        <ComboSportsPage sport={sport} leagueSlug={params.league} />
+        <div className="holt-book">
+          <ComboSportsPage sport={sport} leagueSlug={params.league} />
+        </div>
       </ShellFrame>
     )
   }
