@@ -28,7 +28,7 @@ export function SiteArrivalLoader() {
     el.style.display = 'flex'
     el.style.alignItems = 'center'
     el.style.justifyContent = 'center'
-    el.style.background = '#1a1410'
+    el.style.background = '#121014'
     el.hidden = false
 
     const started = performance.now()

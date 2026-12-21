@@ -59,7 +59,7 @@ export function FullPageLoader({ open }: { open: boolean }) {
       aria-label="Loading"
       className={cn(
         'pointer-events-auto fixed inset-0 z-[99999] flex items-center justify-center',
-        club ? 'bg-[#1a1410]' : 'bg-[var(--background,#1a1a1a)]',
+        club ? 'bg-[#121014]' : 'bg-[var(--background,#1a1a1a)]',
       )}
     >
       {club ? <HoltLoader revealing={revealing} /> : <BetOnlineLoader width={320} duration={2400} className="px-6" />}
