@@ -79,37 +79,32 @@ export function withLastGamePlayed(
 export const SPORTS_HOME_HREF = "/sports" as const;
 
 export const HEADER_NAV = [
-  { label: "Casino", href: "/casino", product: "casino" as const },
-  { label: "Sports", href: SPORTS_HOME_HREF, product: "sports" as const },
+  { label: "Racing", href: "/sports/horse-racing", product: "sports" as const },
+  { label: "Tables", href: "/casino/table-games", product: "casino" as const },
   { label: "Poker", href: "/poker", product: "poker" as const },
-  { label: "Promotions", href: "/promotions", product: "promotions" as const },
+  { label: "Notices", href: "/promotions", product: "promotions" as const },
 ] as const;
 
 export const CHIP_NAV = [
   { label: "Home", href: "/" },
-  { label: "Casino", href: "/casino" },
-  { label: "Live Casino", href: "/casino/live" },
-  { label: "Sports", href: SPORTS_HOME_HREF },
-  { label: "Live Betting", href: SPORTS_HOME_HREF },
+  { label: "Racing", href: "/sports/horse-racing" },
+  { label: "Tables", href: "/casino/table-games" },
+  { label: "Live tables", href: "/casino/live" },
   { label: "Poker", href: "/poker" },
-  { label: "Promos", href: "/promotions" },
-  { label: "Esports", href: SPORTS_HOME_HREF },
-  { label: "Racebook", href: SPORTS_HOME_HREF },
-  { label: "Contests", href: "/promotions/contest" },
+  { label: "Notices", href: "/promotions" },
 ] as const;
 
 export const TABLET_NAV = [
-  { label: "Casino", href: "/casino" },
-  { label: "Sports", href: SPORTS_HOME_HREF },
+  { label: "Racing", href: "/sports/horse-racing" },
+  { label: "Tables", href: "/casino/table-games" },
   { label: "Poker", href: "/poker" },
-  { label: "Promotions", href: "/promotions" },
+  { label: "Notices", href: "/promotions" },
 ] as const;
 
 export const OTHER_NAV = [
-  { label: "Live Betting", href: SPORTS_HOME_HREF },
-  { label: "Racebook", href: SPORTS_HOME_HREF },
-  { label: "Contests", href: "/promotions/contest" },
-  { label: "Esports", href: SPORTS_HOME_HREF },
+  { label: "Live tables", href: "/casino/live" },
+  { label: "Football", href: "/sports/football" },
+  { label: "Notices", href: "/promotions" },
 ] as const;
 
 /** Sports with a built board — everything else still lands on the soccer board. */
@@ -462,6 +457,11 @@ export function navForProduct(
         heading: "Top Sports",
         collapsible: true,
         items: [
+          {
+            label: "Horse Racing",
+            href: "/sports/horse-racing",
+            icon: SPORT_ICON["Horse Racing"],
+          },
           {
             label: "Baseball",
             href: "/sports/baseball",

@@ -20,8 +20,8 @@ type DockItem = {
 
 /** Figma 4308:278685 — home `nav-menu-icon-solid` (Casino + Sports). */
 const HOME_DOCK: DockItem[] = [
-  { href: '/casino', icon: 'dice', label: 'Casino' },
-  { href: '/sports/soccer', icon: 'football', label: 'Sports' },
+  { href: '/casino/table-games', icon: 'dice', label: 'Tables' },
+  { href: '/sports/horse-racing', icon: 'horseRacing', label: 'Racing' },
 ]
 
 /** Figma 4308:278672 — casino dock (Search · Random · Favorite · Last Game). */
@@ -37,7 +37,7 @@ const SPORTS_DOCK: DockItem[] = [
   { href: '/sports', icon: 'search', label: 'Search' },
   { href: '/sports/my-bets', icon: 'ticket', label: 'My Bets' },
   { href: '/sports', icon: 'betslip', label: 'Betslip', action: 'betslip' },
-  { href: '/casino', icon: 'dice', label: 'Casino' },
+  { href: '/casino/table-games', icon: 'dice', label: 'Tables' },
 ]
 
 /** Figma 4308:278665 — promotions `nav-menu-icon-solid` dock (300×58, items 64×46). */
@@ -100,6 +100,8 @@ export function ShellMobileNav() {
       <div className="flex h-[54px] items-center gap-1 px-1.5">
         {items.map((item) => {
           const routeActive =
+            (item.label === 'Tables' && pathname.startsWith('/casino')) ||
+            (item.label === 'Racing' && pathname.startsWith('/sports')) ||
             (item.label === 'Casino' && pathname.startsWith('/casino')) ||
             (item.label === 'Sports' && pathname.startsWith('/sports')) ||
             (product === 'promotions' &&

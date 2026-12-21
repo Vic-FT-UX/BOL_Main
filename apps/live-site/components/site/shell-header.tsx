@@ -6,9 +6,10 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useGalleryDevice } from '@/components/lumen/lumen-gallery/device-context'
 import { useShell, type AuthModalView } from './shell-context'
-import { ShellIcon, ShellLettermark, ShellWordmark } from './shell-icons'
+import { ShellIcon } from './shell-icons'
+import { HoltMark } from './holt-mark'
 import { HEADER_NAV, OTHER_NAV, TABLET_NAV, headerItemActive } from './shell-nav'
-import { ShellUbc, VipButton } from './shell-ubc'
+import { ShellUbc, ThemeToggleButton, VipButton } from './shell-ubc'
 import { useTapAction } from './use-tap-action'
 import { cn } from '@/lib/utils'
 
@@ -75,7 +76,7 @@ export function ShellHeader() {
       >
         <div className="flex min-w-0 items-center gap-2">
           {isHome ? (
-            <ShellWordmark onNavigate={() => startNavigating('/')} />
+            <HoltMark onNavigate={() => startNavigating('/')} className="text-[var(--foreground-inverted)]" />
           ) : (
             <>
               <button
@@ -86,8 +87,10 @@ export function ShellHeader() {
               >
                 <ShellIcon name="menu" className="size-4" />
               </button>
-              <ShellLettermark
+              <HoltMark
+                size="sm"
                 className={cn(
+                  'text-[var(--foreground-inverted)]',
                   forceMobile || forceTablet ? 'flex' : forceDesktop ? 'hidden' : 'lg:hidden',
                 )}
                 onNavigate={() => startNavigating('/')}
@@ -173,6 +176,7 @@ export function ShellHeader() {
         </div>
 
         <div className="flex shrink-0 items-center justify-end gap-2">
+          <ThemeToggleButton className="border-[var(--border-inverted)] bg-transparent text-[var(--foreground-inverted)] hover:bg-[var(--surface-muted-1-inverted)]" />
           {loggedIn ? (
             <ShellUbc />
           ) : (

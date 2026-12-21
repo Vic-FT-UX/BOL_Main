@@ -32,7 +32,8 @@ export function PassGate({ children }: { children: ReactNode }) {
     )
   }
 
-  if (authed) return children
+  /* The live club uses its own entrance. The studio pass remains on the design desk. */
+  if (authed || !isDesignAgent) return children
 
   const submit = (event: FormEvent) => {
     event.preventDefault()

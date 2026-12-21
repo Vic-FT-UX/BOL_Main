@@ -1,0 +1,398 @@
+/* Holt & Co. gentlemen's palette. Light is paper and walnut; dark is the same rooms after dusk. */
+
+html[data-club='holt'][data-brand='betonline'] {
+  --background: #f3eee6;
+  --foreground: #1c1914;
+  --card: #faf6ef;
+  --card-foreground: #1c1914;
+  --popover: #faf6ef;
+  --popover-foreground: #1c1914;
+  --primary: #3c2c1e;
+  --primary-foreground: #f7f1e6;
+  --secondary: #e7dccb;
+  --secondary-foreground: #1c1914;
+  --muted: #e7dccb;
+  --muted-foreground: #5c5348;
+  --accent: #e4d3b4;
+  --accent-foreground: #1c1914;
+  --border: #d8cbb8;
+  --input: #d8cbb8;
+  --ring: #3c2c1e;
+  --header-inverted: #2a2118;
+  --foreground-inverted: #f3eadc;
+  --secondary-foreground-inverted: #e4d3b4;
+  --border-inverted: rgba(228, 211, 180, 0.28);
+  --surface-muted-1-inverted: rgba(243, 234, 220, 0.08);
+}
+
+html.dark[data-club='holt'][data-brand='betonline'] {
+  --background: #1a1410;
+  --foreground: #f3eadc;
+  --card: #241c16;
+  --card-foreground: #f3eadc;
+  --popover: #241c16;
+  --popover-foreground: #f3eadc;
+  --primary: #c4a574;
+  --primary-foreground: #1c1914;
+  --secondary: #2c241c;
+  --secondary-foreground: #f3eadc;
+  --muted: #2c241c;
+  --muted-foreground: #d8cbb8;
+  --accent: #3a2e24;
+  --accent-foreground: #f3eadc;
+  --border: rgba(216, 203, 184, 0.28);
+  --input: rgba(216, 203, 184, 0.28);
+  --ring: #c4a574;
+  --header-inverted: #16110e;
+  --foreground-inverted: #f3eadc;
+  --secondary-foreground-inverted: #e4d3b4;
+  --border-inverted: rgba(228, 211, 180, 0.22);
+  --surface-muted-1-inverted: rgba(243, 234, 220, 0.08);
+}
+
+.holt-mark {
+  font-family: var(--font-holt), 'Libre Baskerville', 'Palatino Linotype', Palatino, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+header .holt-mark {
+  color: var(--foreground-inverted);
+}
+
+.holt-mark-amp {
+  font-style: italic;
+  font-weight: 400;
+  padding: 0 0.12em;
+  transform: translateY(0.02em);
+}
+
+.holt-kicker {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Portaled to body. Legacy rules are carved out; this keeps the entrance on the viewport. */
+body > [data-holt-splash] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 240 !important;
+  width: 100% !important;
+  height: 100svh !important;
+  max-height: none !important;
+  overflow: auto !important;
+}
+
+.holt-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  overflow: auto;
+  color: #f3eadc;
+  background: #1c1612;
+}
+
+html:not(.dark) .holt-splash {
+  color: #1c1914;
+  background: #efe6d8;
+}
+
+.holt-splash-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 48%;
+  opacity: 0.28;
+}
+
+html:not(.dark) .holt-splash-photo {
+  opacity: 0.34;
+}
+
+.holt-splash-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(22, 16, 12, 0.72), rgba(22, 16, 12, 0.28) 48%, rgba(22, 16, 12, 0.55)),
+    linear-gradient(180deg, rgba(42, 28, 18, 0.2), rgba(22, 16, 12, 0.55));
+}
+
+html:not(.dark) .holt-splash-wash {
+  background:
+    linear-gradient(90deg, rgba(243, 238, 230, 0.55), rgba(232, 214, 186, 0.28) 52%, rgba(62, 42, 28, 0.22)),
+    linear-gradient(180deg, rgba(243, 238, 230, 0.12), rgba(62, 42, 28, 0.16));
+}
+
+.holt-theme {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(228, 211, 180, 0.35);
+  border-radius: 8px;
+  background: rgba(28, 22, 18, 0.45);
+  color: #f3eadc;
+  font-size: 12px;
+}
+
+html:not(.dark) .holt-theme {
+  border-color: #d8cbb8;
+  background: rgba(250, 246, 239, 0.86);
+  color: #1c1914;
+}
+
+.holt-splash-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  align-items: center;
+  gap: 48px;
+  padding: 72px 7vw 48px;
+}
+
+.holt-splash-brand .holt-mark {
+  color: inherit;
+}
+
+.holt-splash-brand .holt-kicker {
+  margin-top: 18px;
+}
+
+.holt-brand-line {
+  max-width: 22rem;
+  margin: 14px 0 0;
+  font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.holt-card {
+  width: 100%;
+  padding: 28px 26px 24px;
+  border: 1px solid rgba(216, 203, 184, 0.35);
+  border-radius: 16px;
+  background: rgba(28, 22, 18, 0.82);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  color: #f3eadc;
+}
+
+html:not(.dark) .holt-card {
+  border-color: #d8cbb8;
+  background: rgba(250, 246, 239, 0.94);
+  color: #1c1914;
+  box-shadow: 0 24px 60px rgba(42, 33, 24, 0.16);
+}
+
+.holt-card h1 {
+  margin: 8px 0 18px;
+  font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.holt-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.holt-card input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(216, 203, 184, 0.35);
+  border-radius: 8px;
+  background: rgba(243, 234, 220, 0.06);
+  color: inherit;
+  font-size: 14px;
+}
+
+html:not(.dark) .holt-card input {
+  border-color: #d8cbb8;
+  background: #fffdf8;
+}
+
+.holt-card input[readonly] {
+  opacity: 0.78;
+}
+
+.holt-card input:focus {
+  outline: 1px solid #c4a574;
+  outline-offset: 1px;
+}
+
+html:not(.dark) .holt-card input:focus {
+  outline-color: #3c2c1e;
+}
+
+.holt-primary {
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: #c4a574;
+  color: #1c1914;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html:not(.dark) .holt-primary {
+  background: #3c2c1e;
+  color: #f7f1e6;
+}
+
+.holt-aside {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.holt-aside button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.holt-disclaimer {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d8cbb8;
+}
+
+html:not(.dark) .holt-disclaimer {
+  color: #5c5348;
+}
+
+.holt-error {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.holt-home {
+  padding: 28px 24px 48px;
+  color: var(--foreground);
+}
+
+.holt-home-lead h1,
+.holt-section-head h2,
+.holt-race-card strong,
+.holt-table-card strong {
+  font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
+  font-weight: 400;
+}
+
+.holt-home-lead h1 {
+  margin: 8px 0 10px;
+  font-size: 36px;
+}
+
+.holt-home-lead p:last-child {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.holt-home section + section {
+  margin-top: 32px;
+}
+
+.holt-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.holt-section-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.holt-section-head a {
+  color: inherit;
+  font-size: 13px;
+}
+
+.holt-race-grid,
+.holt-table-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.holt-race-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.holt-table-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.holt-race-card,
+.holt-table-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.holt-race-card img {
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+
+.holt-race-card span,
+.holt-table-card {
+  padding: 14px;
+}
+
+.holt-race-card em,
+.holt-table-card em {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-style: normal;
+  font-size: 13px;
+}
+
+.holt-table-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .holt-splash-stage {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 28px;
+    padding: 64px 20px 32px;
+  }
+
+  .holt-race-grid,
+  .holt-table-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

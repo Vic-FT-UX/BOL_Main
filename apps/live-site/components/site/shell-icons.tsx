@@ -293,38 +293,36 @@ export function ShellLogo({
   return (
     <Link
       href="/"
-      aria-label="BetOnline home"
-      className={cn('relative flex h-8 w-full items-center justify-center', className)}
+      aria-label="Holt and Co. home"
+      className={cn(
+        'holt-mark relative flex h-8 w-full items-center justify-center text-[var(--foreground-inverted)]',
+        className,
+      )}
       onClick={(e) => {
         e.stopPropagation()
         onNavigate?.()
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/shell/figma/logos/wordmark.svg"
-        alt="BetOnline"
-        width={125}
-        height={17}
+      <span
         className={cn(
-          'h-[17px] w-[125px] max-w-none object-contain transition-opacity duration-200 ease-out',
-          expanded ? 'relative opacity-100' : 'pointer-events-none absolute opacity-0'
+          'inline-flex items-baseline text-[18px] leading-none transition-opacity duration-200 ease-out',
+          expanded ? 'relative opacity-100' : 'pointer-events-none absolute opacity-0',
         )}
-      />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/shell/figma/logos/lettermark.svg"
-        alt=""
-        width={36}
-        height={26}
+      >
+        <span>Holt</span>
+        <span className="holt-mark-amp">&</span>
+        <span>Co.</span>
+      </span>
+      <span
         className={cn(
-          'h-[26px] w-9 max-w-none object-contain',
-          expanded
-            ? 'pointer-events-none absolute opacity-0'
-            : 'relative opacity-100',
-          pop && '[animation:shell-b-pop_280ms_cubic-bezier(0.2,1.4,0.3,1)]'
+          'holt-mark-amp text-[22px] leading-none',
+          expanded ? 'pointer-events-none absolute opacity-0' : 'relative opacity-100',
+          pop && '[animation:shell-b-pop_280ms_cubic-bezier(0.2,1.4,0.3,1)]',
         )}
-      />
+        aria-hidden
+      >
+        &
+      </span>
     </Link>
   )
 }

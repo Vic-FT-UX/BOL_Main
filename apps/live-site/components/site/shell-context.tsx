@@ -1591,9 +1591,9 @@ export function ShellProvider({
     setIntercomWelcomePending(false)
     setWelcomeOfferOpen(false)
     setCashierOpen(false)
-    /* Daily Spin is the post-login popup. */
+    /* The club home is the first room after entry. Daily Spin stays available from the hub. */
     refreshDailySpin()
-    setDailySpinOpen(true)
+    setDailySpinOpen(false)
   }, [refreshDailySpin])
 
   const completeJoin = useCallback((input: { email: string; fullName?: string }) => {

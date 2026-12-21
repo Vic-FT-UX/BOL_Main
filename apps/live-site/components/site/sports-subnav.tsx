@@ -66,9 +66,13 @@ export function SportsSubNav() {
   const { startNavigating, loggedIn } = useShell();
   const [railLoading, setRailLoading] = useState<string | null>(null);
   const version = useSiteVersion();
+  const sportsRail = SOCCER_SPORT_RAIL.map((i) => ({ id: i.id, label: i.label, href: i.href, shell: RAIL_ICONS[i.icon] }));
+  const racingTile = V5_EXTRA_RAIL.find((item) => item.id === "horse-racing");
   const rail: RailItem[] = [
-    ...SOCCER_SPORT_RAIL.map((i) => ({ id: i.id, label: i.label, href: i.href, shell: RAIL_ICONS[i.icon] })),
-    ...(version === "v5" ? V5_EXTRA_RAIL : []),
+    sportsRail[0],
+    ...(racingTile ? [racingTile] : []),
+    ...sportsRail.slice(1),
+    ...(version === "v5" ? V5_EXTRA_RAIL.filter((item) => item.id !== "horse-racing") : []),
   ];
   const active = activeRailId(pathname, rail);
   /* V5 · Combos — the combo builder gets a tile right after My Bets (opens over the page). */

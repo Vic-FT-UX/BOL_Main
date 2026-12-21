@@ -57,7 +57,7 @@ const FOOTER_COLUMNS = [
   },
   {
     title: 'Other',
-    links: ['VIP Rewards', 'News Room', 'Why BetOnline', 'BetOnline Vs Competition', 'Bet TV'],
+    links: ['The book', 'Notices', 'The house', 'Membership', 'The rooms'],
   },
   {
     title: 'Support',
@@ -169,8 +169,8 @@ export function SiteFooter() {
                 />
               </div>
               <p className="text-xs font-normal leading-4 text-foreground-inverted">
-                At BetOnline, our company&apos;s guiding principle is to establish long-lasting, positive relationships
-                with our customers and within the online gaming community for over 25+ years.
+                Holt &amp; Co. keeps a private book for members. The house asks that every account
+                be conducted with the same care as a conversation in the club rooms.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 py-2">

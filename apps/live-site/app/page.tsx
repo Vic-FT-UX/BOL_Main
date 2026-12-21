@@ -1,13 +1,13 @@
 'use client'
 
-import { HomepageLobby } from '@/components/lumen/homepage-lobby-page'
+import { HoltHome } from '@/components/site/holt-home'
 import { ShellFrame } from '@/components/site/shell-frame'
 
-/** Site landing — Homepage_SHADCN. Casino lobby lives at `/casino`. */
+/** Club landing. Racing first, then the British tables. */
 export default function Page() {
   return (
-    <ShellFrame>
-      <HomepageLobby />
+    <ShellFrame hideSeo>
+      <HoltHome />
     </ShellFrame>
   )
 }

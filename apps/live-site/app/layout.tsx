@@ -8,6 +8,7 @@ import { PassGate } from '@/components/site/pass-gate'
 import { SiteArrivalLoader } from '@/components/site/site-arrival-loader'
 import { SiteShellRoot } from '@/components/site/site-shell-root'
 import './globals.css'
+import './holt.css'
 
 /* Self-hosted — next/font/google was silently falling back to Arial when the
    Google fetch timed out in dev (3s). One variable file covers 400–900. */
@@ -18,9 +19,19 @@ const figtree = localFont({
   display: 'swap',
 })
 
+const libreBaskerville = localFont({
+  src: [
+    { path: './fonts/libre-baskerville-400.woff', weight: '400', style: 'normal' },
+    { path: './fonts/libre-baskerville-700.woff', weight: '700', style: 'normal' },
+    { path: './fonts/libre-baskerville-400-italic.woff', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-holt',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
-  title: 'BetOnline — live site (Lumen)',
-  description: 'Pretend production site themed with the Lumen design system',
+  title: 'Holt & Co. — Private betting',
+  description: 'A private club for racing and the classic tables',
 }
 
 /** iOS Safari zooms focused inputs <16px and often stays zoomed — lock scale for the shell. */
@@ -95,7 +106,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en" data-brand="betonline" className={figtree.variable} suppressHydrationWarning>
+    <html lang="en" data-brand="betonline" data-club="holt" className={`${figtree.variable} ${libreBaskerville.variable}`} suppressHydrationWarning>
       <body className={figtree.className}>
         {/*
           Static boot overlay — paints before React/PassGate hydrate.
@@ -115,10 +126,11 @@ export default async function RootLayout({
             alignItems: 'center',
             justifyContent: 'center',
             /* Dark-mode page bg — don’t wait for ThemeProvider / .dark class. */
-            background: '#1a1a1a',
+            background: '#1a1410',
           }}
           dangerouslySetInnerHTML={{
-            __html: '<betonline-loader duration="2400" style="--loader-width:min(320px,72vw)"></betonline-loader>',
+            __html:
+              '<p style="margin:0;color:#f3eadc;font:400 28px/1 Palatino,\'Libre Baskerville\',serif;letter-spacing:0.01em">Holt <em style="font-style:italic">&amp;</em> Co.</p>',
           }}
         />
         <Script src="/lumen-tip.js" strategy="beforeInteractive" />

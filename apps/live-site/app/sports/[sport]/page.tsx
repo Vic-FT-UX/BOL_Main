@@ -13,6 +13,14 @@ import { V5_SPORT_SLUGS } from '@/lib/lumen/v5-sport-slugs'
 export default function Page({ params }: { params: { sport: string } }) {
   const sport = V5_SPORT_SLUGS[params.sport]
   if (!sport) notFound()
+  /* The club opens racing on the card itself, whatever site version is stored. */
+  if (sport === 'horse-racing') {
+    return (
+      <ShellFrame>
+        <ComboSportsPage sport={sport} />
+      </ShellFrame>
+    )
+  }
   return (
     <ShellFrame>
       <V5Switch initial={serverSiteVersion()} v5={<ComboSportsPage sport={sport} />}>
