@@ -10,6 +10,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
+import { useTheme } from 'next-themes'
 import { motion } from 'framer-motion'
 import {
   IconArrowRight,
@@ -47,27 +48,17 @@ function parseLabJourneyCode(raw: string): JoinJourneyId | null {
 }
 
 /**
- * Lumen cashier field shape + visible frost glass:
- * `rounded-lg border border-input` + white focus (never blue).
- * Soft white wash so blur/frost reads on dark auth.
+ * Club field: paper in light, walnut wash in dark. Focus stays ink or cream, never blue.
  */
 const fieldClass = cn(
-  'h-10 w-full rounded-lg border border-white/15 bg-white/[0.07] px-3 text-sm text-foreground',
-  'shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl',
+  'auth-club-field h-10 w-full rounded-lg border px-3 text-sm',
   'placeholder:text-muted-foreground',
-  'focus:border-white focus:outline-none focus:ring-1 focus:ring-white focus:ring-offset-0',
-  'focus-visible:border-white focus-visible:outline-none focus-visible:!ring-1 focus-visible:!ring-white focus-visible:!ring-offset-0',
-  '[&:-webkit-autofill]:shadow-[inset_0_0_0px_1000px_rgba(255,255,255,0.07)]',
-  '[&:-webkit-autofill]:[-webkit-text-fill-color:var(--foreground)]',
-  '[&:-webkit-autofill]:caret-foreground',
-  '[&:-webkit-autofill]:border-white/15',
-  '[&:-webkit-autofill:focus]:shadow-[inset_0_0_0px_1000px_rgba(255,255,255,0.07)]',
-  '[&:-webkit-autofill:focus]:border-white',
+  'focus:outline-none focus:ring-1 focus:ring-offset-0',
+  'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0',
 )
 
-/** Inline auth links — red in light, white in dark (never primary-on-dark). */
-const authLinkClass =
-  'font-medium text-primary hover:text-primary/80 dark:text-white dark:hover:text-white/80'
+/** Inline auth links follow the club ink, not sportsbook red. */
+const authLinkClass = 'auth-club-link font-medium'
 
 const PASSWORD_RULES = [
   { id: 'length', label: 'At least 8 characters', test: (v: string) => v.length >= 8 },
@@ -228,6 +219,8 @@ function PasswordCriteriaTip({
   password: string
   anchorRef: React.RefObject<HTMLElement | null>
 }) {
+  const { resolvedTheme } = useTheme()
+  const clubDark = resolvedTheme !== 'light'
   const [pos, setPos] = useState<{ top: number; left: number; width: number } | null>(null)
   const missing = PASSWORD_RULES.filter((rule) => !rule.test(password))
   const shouldShow = open && password.length > 0 && missing.length > 0
@@ -261,10 +254,14 @@ function PasswordCriteriaTip({
   return (
     <div
       data-auth-password-rules=""
+      data-auth-club=""
       data-brand="betonline"
       role="status"
       aria-live="polite"
-      className="dark rounded-lg border border-border bg-popover p-3 text-foreground shadow-xl"
+      className={cn(
+        'auth-club-rules rounded-lg border border-border bg-popover p-3 text-foreground shadow-xl',
+        clubDark && 'dark',
+      )}
       style={{
         position: 'fixed',
         top: pos.top,
@@ -386,6 +383,8 @@ function SocialSignUpOptions({
   onPick: (provider: SocialProvider) => void
   mode?: 'join' | 'login'
 }) {
+  const { resolvedTheme } = useTheme()
+  const clubDark = resolvedTheme !== 'light'
   const [open, setOpen] = useState(false)
   const [menuPos, setMenuPos] = useState<{
     top: number
@@ -462,12 +461,9 @@ function SocialSignUpOptions({
         aria-haspopup="listbox"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex h-11 w-full items-center gap-2.5 rounded-lg border border-white/15',
-          'bg-white/[0.07] px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl',
-          'text-[13px] font-medium text-foreground transition-colors',
-          '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/[0.11]',
+          'auth-club-social flex h-11 w-full items-center gap-2.5 rounded-lg border px-3',
+          'text-[13px] font-medium transition-colors',
           'disabled:opacity-60',
-          open && 'ring-1 ring-white/25',
         )}
       >
         <span className="flex items-center -space-x-1.5">
@@ -496,12 +492,14 @@ function SocialSignUpOptions({
             <div
               ref={menuRef}
               data-auth-social-menu=""
+              data-auth-club=""
               data-brand="betonline"
               role="listbox"
               aria-label={trigger}
               className={cn(
-                'dark overflow-hidden rounded-xl border border-border bg-popover',
-                'text-popover-foreground shadow-[0_16px_48px_rgba(0,0,0,0.55)]',
+                'auth-club-social-menu overflow-hidden rounded-xl border',
+                'shadow-[0_16px_48px_rgba(28,25,20,0.28)]',
+                clubDark && 'dark',
               )}
               style={{
                 position: 'fixed',
@@ -1035,30 +1033,55 @@ function JoinWelcomePanel({
 }
 
 /**
- * Brand art is full-bleed (copy baked in). Portrait assets ~835×1024.
- * Login: “Built for winners.” Join / welcome: crypto welcome offer.
+ * Private-club brand panel. Login uses a London club room.
+ * Join, verify and welcome use York on raceday.
  */
 function BrandPanel({ view }: { view: 'login' | 'join' | 'verify' | 'welcome' }) {
-  const src =
-    view === 'login'
-      ? '/shell/auth/login-welcome.jpg'
-      : '/shell/auth/welcome-offer-crypto.jpg'
+  const login = view === 'login'
+  const src = login
+    ? '/shell/auth/club/club-library.jpg'
+    : '/shell/auth/club/york-winning-post.jpg'
   return (
     <div
       data-auth-brand=""
-      className="relative hidden min-h-0 w-[55%] shrink-0 self-stretch overflow-hidden bg-primary min-[900px]:block"
-      aria-hidden
+      className="relative block h-40 w-full shrink-0 self-stretch overflow-hidden min-[900px]:h-auto min-[900px]:w-[55%]"
     >
       <Image
         key={src}
         src={src}
-        alt=""
+        alt={login ? 'The bar of the National Liberal Club, London' : 'York Racecourse on raceday'}
         fill
         className="object-cover object-center"
-        sizes="450px"
+        sizes="(min-width: 900px) 450px, 100vw"
         priority
       />
+      <div className="auth-club-brand-copy absolute inset-x-0 bottom-0 p-5 min-[900px]:p-7">
+        <p className="text-[11px] uppercase tracking-[0.22em]">Holt and Co.</p>
+        <p className="mt-2 font-serif text-[28px] leading-none min-[900px]:text-[36px]">
+          {login ? "The Members' Room" : "The day's card"}
+        </p>
+        <p className="mt-2 max-w-[22rem] text-sm leading-snug opacity-90">
+          {login
+            ? 'A private book for racing and the classic tables.'
+            : 'York meeting. Account holders only.'}
+        </p>
+      </div>
     </div>
+  )
+}
+
+function ClubThemeSwitch() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const dark = resolvedTheme === 'dark'
+  return (
+    <button
+      type="button"
+      className="auth-club-theme absolute right-14 top-3 z-20 inline-flex h-9 items-center rounded-lg border px-3 text-[12px] font-medium"
+      onClick={() => setTheme(dark ? 'light' : 'dark')}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      {dark ? 'Light' : 'Dark'}
+    </button>
   )
 }
 
@@ -1087,6 +1110,8 @@ export function AuthModal() {
     },
     [completeJoin],
   )
+  const { resolvedTheme } = useTheme()
+  const clubDark = resolvedTheme !== 'light'
   const [portalReady, setPortalReady] = useState(false)
   const [passwordVisible, setPasswordVisible] = useState(false)
   /** Show missing-password tip while focused / after blur; stays until rules pass. */
@@ -1436,25 +1461,29 @@ export function AuthModal() {
   return createPortal(
     <div
       data-auth-modal-root=""
+      data-auth-club=""
       data-brand="betonline"
-      className="dark fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-5 text-foreground"
+      className={cn(
+        'fixed inset-0 z-[220] flex items-center justify-center p-3 text-foreground sm:p-5',
+        clubDark && 'dark',
+      )}
       role="presentation"
       onClick={dismissAuth}
     >
-      <div aria-hidden className="absolute inset-0 bg-black/70" />
+      <div aria-hidden className="auth-club-scrim absolute inset-0" />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         data-auth-modal=""
+        data-auth-club=""
         data-brand="betonline"
+        data-club-theme={clubDark ? 'dark' : 'light'}
         className={cn(
-          /* Always dark — ignore site light theme (same as VIP Hub / game launcher). */
-          'dark relative z-[1] flex w-full max-w-[820px] flex-col overflow-hidden',
+          'relative z-[1] flex w-full max-w-[820px] flex-col overflow-hidden',
           'min-[900px]:h-[min(86dvh,640px)] min-[900px]:flex-row min-[900px]:items-stretch',
-          'h-[min(90dvh,640px)] rounded-xl border border-white/15 text-foreground',
-          'bg-background/40 shadow-[0_24px_80px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.08)]',
-          'backdrop-blur-2xl',
+          'h-[min(92dvh,720px)] rounded-xl border text-foreground',
+          clubDark && 'dark',
         )}
         onClick={(event) => event.stopPropagation()}
       >
@@ -1469,14 +1498,14 @@ export function AuthModal() {
             'min-[900px]:w-[45%] min-[900px]:shrink-0',
           )}
         >
+          <ClubThemeSwitch />
           <button
             type="button"
             onClick={dismissAuth}
             aria-label="Close"
             className={cn(
-              'shell-chrome-btn absolute right-3 top-3 z-20 inline-flex size-9 shrink-0 items-center justify-center',
-              'rounded-lg border border-border bg-secondary text-foreground shadow-sm',
-              'transition-colors hover:bg-accent active:bg-accent',
+              'auth-club-close shell-chrome-btn absolute right-3 top-3 z-20 inline-flex size-9 shrink-0 items-center justify-center',
+              'rounded-lg border shadow-sm transition-colors',
             )}
           >
             <IconX className="size-4" stroke={2} />
@@ -1598,7 +1627,7 @@ export function AuthModal() {
               />
             ) : authView === 'login' ? (
               <>
-                <h2 id="auth-modal-title" className="shrink-0 text-[18px] font-bold tracking-tight text-foreground">
+                <h2 id="auth-modal-title" className="shrink-0 font-serif text-[28px] font-normal tracking-tight text-foreground">
                   Welcome back
                 </h2>
                 <div className="mt-3 flex flex-col gap-3">
@@ -1689,8 +1718,8 @@ export function AuthModal() {
               </>
             ) : (
               <>
-                <h2 id="auth-modal-title" className="shrink-0 text-[18px] font-bold tracking-tight text-foreground">
-                  Create an account
+                <h2 id="auth-modal-title" className="shrink-0 font-serif text-[28px] font-normal tracking-tight text-foreground">
+                  Request an introduction
                 </h2>
                 <div className="mt-3 flex flex-col gap-2.5">
                   <Field
