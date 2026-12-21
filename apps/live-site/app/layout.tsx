@@ -130,7 +130,7 @@ export default async function RootLayout({
           }}
           dangerouslySetInnerHTML={{
             __html:
-              '<p style="margin:0;color:#f3eadc;font:400 28px/1 Palatino,\'Libre Baskerville\',serif;letter-spacing:0.01em">Holt <em style="font-style:italic">&amp;</em> Co.</p>',
+              '<div class="holt-loader" data-holt-loader data-phase="loading"><span class="holt-loader-word holt-loader-left">Holt</span><span class="holt-loader-amp" aria-hidden="true">&amp;<svg class="holt-loader-wave" viewBox="0 0 72 18" aria-hidden="true"><path d="M2 10c8-9 16-9 24 0s16 9 24 0 12-7 20 0"/></svg></span><span class="holt-loader-word holt-loader-right">Co.</span></div>',
           }}
         />
         <Script src="/lumen-tip.js" strategy="beforeInteractive" />

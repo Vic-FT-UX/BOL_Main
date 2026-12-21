@@ -25,8 +25,15 @@ html[data-club='holt'][data-brand='betonline'] {
   --header-inverted: #2a2118;
   --foreground-inverted: #f3eadc;
   --secondary-foreground-inverted: #e4d3b4;
+  --muted-foreground-inverted: #e4d3b4;
   --border-inverted: rgba(228, 211, 180, 0.28);
-  --surface-muted-1-inverted: rgba(243, 234, 220, 0.08);
+  --surface-muted-1-inverted: rgba(243, 234, 220, 0.1);
+  --sidebar-inverted: #2a2118;
+  --sidebar-foreground-inverted: #f3eadc;
+  --sidebar-primary: #c4a574;
+  --sidebar-primary-foreground: #1c1914;
+  --sidebar-accent-inverted: #3c2c1e;
+  --sidebar-border-inverted: rgba(196, 165, 116, 0.34);
 }
 
 html.dark[data-club='holt'][data-brand='betonline'] {
@@ -54,8 +61,15 @@ html.dark[data-club='holt'][data-brand='betonline'] {
   --header-inverted: #16110e;
   --foreground-inverted: #f3eadc;
   --secondary-foreground-inverted: #e4d3b4;
+  --muted-foreground-inverted: #e4d3b4;
   --border-inverted: rgba(228, 211, 180, 0.22);
-  --surface-muted-1-inverted: rgba(243, 234, 220, 0.08);
+  --surface-muted-1-inverted: rgba(243, 234, 220, 0.1);
+  --sidebar-inverted: #241c16;
+  --sidebar-foreground-inverted: #f3eadc;
+  --sidebar-primary: #c4a574;
+  --sidebar-primary-foreground: #1c1914;
+  --sidebar-accent-inverted: #3a2e24;
+  --sidebar-border-inverted: rgba(196, 165, 116, 0.34);
 }
 
 .holt-mark {
@@ -69,11 +83,139 @@ header .holt-mark {
   color: var(--foreground-inverted);
 }
 
+/* Side rail and drawer take the club walnut and brass, in place of the grey. */
+html[data-club='holt'] [data-name='sidebar-container'],
+html[data-club='holt'] [data-name='sidebar-drawer'] {
+  color: var(--sidebar-foreground-inverted);
+  background: var(--sidebar-inverted);
+  border-color: var(--sidebar-border-inverted);
+}
+
+html[data-club='holt'] [data-name='sidebar-container'] .text-white,
+html[data-club='holt'] [data-name='sidebar-container'] .hover\:text-white:hover,
+html[data-club='holt'] [data-name='sidebar-drawer'] .text-white,
+html[data-club='holt'] [data-name='sidebar-drawer'] .hover\:text-white:hover {
+  color: var(--sidebar-foreground-inverted);
+}
+
+html[data-club='holt'] [data-name='sidebar-container'] .text-white\/60,
+html[data-club='holt'] [data-name='sidebar-drawer'] .text-white\/60 {
+  color: var(--secondary-foreground-inverted);
+}
+
+html[data-club='holt'] [data-name='sidebar-container'] [class*='bg-[var(--sidebar-primary)]'],
+html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-primary)]'] {
+  color: var(--sidebar-primary-foreground);
+}
+
+html[data-club='holt'] [data-name='sidebar-container'] .\!bg-white,
+html[data-club='holt'] [data-name='sidebar-container'] .group:hover .group-hover\:\!bg-white,
+html[data-club='holt'] [data-name='sidebar-drawer'] .\!bg-white,
+html[data-club='holt'] [data-name='sidebar-drawer'] .group:hover .group-hover\:\!bg-white {
+  background-color: var(--sidebar-foreground-inverted) !important;
+}
+
+html[data-club='holt'] [data-name='sidebar-container'] .\!bg-white\/60,
+html[data-club='holt'] [data-name='sidebar-drawer'] .\!bg-white\/60 {
+  background-color: var(--secondary-foreground-inverted) !important;
+}
+
+html[data-club='holt'] [data-name='sidebar-container'] [class*='bg-[var(--sidebar-primary)]'] .\!bg-white,
+html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-primary)]'] .\!bg-white {
+  background-color: var(--sidebar-primary-foreground) !important;
+}
+
 .holt-mark-amp {
   font-style: italic;
   font-weight: 400;
   padding: 0 0.12em;
+  color: #c4a574;
   transform: translateY(0.02em);
+}
+
+.holt-loader {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  color: #f3eadc;
+  font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.holt-loader-word {
+  opacity: 0;
+  transition:
+    transform 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.holt-loader-left {
+  transform: translateX(0.55em);
+}
+
+.holt-loader-right {
+  transform: translateX(-0.55em);
+}
+
+.holt-loader[data-phase='revealing'] .holt-loader-word {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.holt-loader-amp {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.08em;
+  color: #c4a574;
+  font-style: italic;
+}
+
+.holt-loader-wave {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: 2.35em;
+  height: 0.72em;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.holt-loader-wave path {
+  fill: none;
+  stroke: #e4d3b4;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: holt-wave-draw 1.2s ease-in-out infinite;
+}
+
+.holt-loader[data-phase='revealing'] .holt-loader-wave {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.holt-loader[data-phase='revealing'] .holt-loader-wave path {
+  animation: none;
+}
+
+@keyframes holt-wave-draw {
+  0% { stroke-dashoffset: 140; }
+  72% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holt-loader-wave path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .holt-loader-word {
+    transition: none;
+  }
 }
 
 .holt-kicker {
