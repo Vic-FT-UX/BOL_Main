@@ -126,11 +126,11 @@ export default async function RootLayout({
             alignItems: 'center',
             justifyContent: 'center',
             /* Dark-mode page bg — don’t wait for ThemeProvider / .dark class. */
-            background: '#121014',
+            background: '#1c1713',
           }}
           dangerouslySetInnerHTML={{
             __html:
-              '<div class="holt-loader" data-holt-loader data-phase="loading"><span class="holt-loader-word holt-loader-left">Holt</span><span class="holt-loader-amp" aria-hidden="true">&amp;<svg class="holt-loader-wave" viewBox="0 0 72 18" aria-hidden="true"><path d="M2 10c8-9 16-9 24 0s16 9 24 0 12-7 20 0"/></svg></span><span class="holt-loader-word holt-loader-right">Co.</span></div>',
+              '<div class="holt-loader" data-holt-loader data-phase="loading"><span class="holt-loader-word holt-loader-left">Holt</span><span class="holt-loader-amp" aria-hidden="true">&amp;<span class="holt-loader-wave"></span></span><span class="holt-loader-word holt-loader-right">Co.</span></div>',
           }}
         />
         <Script src="/lumen-tip.js" strategy="beforeInteractive" />

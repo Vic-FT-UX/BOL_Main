@@ -1,123 +1,127 @@
-/* Holt & Co. professional palette.
-   Primary claret, secondary forest, tertiary gold.
-   Light is ivory; dark is the same house after dusk. */
+/* Holt & Co. one palette.
+   Primary forest, secondary old gold, tertiary papyrus, quaternary brown.
+   Header, sidebar and footer share the main ground. */
 
 html[data-club='holt'][data-brand='betonline'] {
-  --holt-primary: #7a2438;
-  --holt-primary-foreground: #fbf7f5;
-  --holt-secondary: #1f5c40;
-  --holt-secondary-foreground: #f4fbf7;
-  --holt-tertiary: #a6843d;
-  --holt-tertiary-foreground: #1c1416;
-  --background: #f5f2ee;
-  --foreground: #1c1416;
-  --card: #fffcfa;
-  --card-foreground: #1c1416;
-  --popover: #fffcfa;
-  --popover-foreground: #1c1416;
+  --holt-primary: #1e5c3a;
+  --holt-primary-foreground: #f7f3ea;
+  --holt-secondary: #7a5c28;
+  --holt-secondary-foreground: #f7f3ea;
+  --holt-tertiary: #f4efe4;
+  --holt-tertiary-foreground: #2c241c;
+  --holt-quaternary: #5c4634;
+  --background: #f4efe4;
+  --foreground: #2c241c;
+  --card: #faf6ee;
+  --card-foreground: #2c241c;
+  --popover: #faf6ee;
+  --popover-foreground: #2c241c;
   --primary: var(--holt-primary);
   --primary-foreground: var(--holt-primary-foreground);
-  --secondary: #e5efe9;
-  --secondary-foreground: #1a4a34;
-  --muted: #ece7e4;
-  --muted-foreground: #3d3436;
-  --accent: #f4ead6;
-  --accent-foreground: #1c1416;
-  --border: #d0c0bc;
-  --success: #146b3a;
-  --success-foreground: #f4fbf7;
-  --destructive: #b4233c;
-  --destructive-foreground: #fbf7f5;
-  --warning: #8a5a00;
-  --warning-foreground: #fffaf0;
-  --info: #2a4d73;
-  --info-foreground: #f5f8fb;
-  --input: #ddd2ce;
-  --ring: #7a2438;
-  --link: #7a2438;
-  --live: #b4233c;
-  --live-foreground: #fbf7f5;
-  --header: #2c1018;
-  --header-inverted: #2c1018;
-  --footer: #2c1018;
-  --footer-inverted: #2c1018;
-  --foreground-inverted: #f7f1ea;
-  --secondary-foreground-inverted: #f0e2c8;
-  --muted-foreground-inverted: #e7d7c4;
-  --border-inverted: rgba(212, 181, 110, 0.38);
-  --surface-muted-1: #f7f4f1;
-  --surface-muted-2: #ece7e4;
-  --surface-muted-1-inverted: rgba(247, 241, 234, 0.1);
-  --sidebar-inverted: #2c1018;
-  --sidebar-foreground-inverted: #f7f1ea;
-  --sidebar-primary: #c4a15a;
-  --sidebar-primary-foreground: #1c1416;
-  --sidebar-accent-inverted: #3d1a24;
-  --sidebar-border-inverted: rgba(196, 161, 90, 0.4);
-  --vip-rewards: #c4a15a;
-  --vip-rewards-foreground: #1c1416;
-  --opacity-primary-10: #7a24381a;
-  --opacity-primary-20: #7a243833;
-  --opacity-primary-30: #7a24384d;
+  --secondary: #efe6d4;
+  --secondary-foreground: #2c241c;
+  --muted: #ebe3d4;
+  --muted-foreground: #5a4a3a;
+  --accent: #efe4cc;
+  --accent-foreground: #2c241c;
+  --border: #cbbba4;
+  --success: #3d7352;
+  --success-foreground: #f7f3ea;
+  --destructive: #a35454;
+  --destructive-foreground: #f7f3ea;
+  --warning: #8a6230;
+  --warning-foreground: #fffaf2;
+  --info: #4d6578;
+  --info-foreground: #f7f3ea;
+  --input: #d9cdb8;
+  --ring: #1e5c3a;
+  --link: #1e5c3a;
+  --live: #a35454;
+  --live-foreground: #f7f3ea;
+  --header: #f4efe4;
+  --header-inverted: #f4efe4;
+  --footer: #efe6d6;
+  --footer-inverted: #efe6d6;
+  --foreground-inverted: #2c241c;
+  --secondary-foreground-inverted: #5a4a3a;
+  --muted-foreground-inverted: #5a4a3a;
+  --border-inverted: #cbbba4;
+  --surface-muted-1: #faf6ee;
+  --surface-muted-2: #ebe3d4;
+  --surface-muted-1-inverted: rgba(44, 36, 28, 0.08);
+  --sidebar: #f4efe4;
+  --sidebar-inverted: #f4efe4;
+  --sidebar-foreground-inverted: #2c241c;
+  --sidebar-primary: #1e5c3a;
+  --sidebar-primary-foreground: #f7f3ea;
+  --sidebar-accent-inverted: #ebe3d4;
+  --sidebar-border-inverted: #cbbba4;
+  --vip-rewards: #7a5c28;
+  --vip-rewards-foreground: #f7f3ea;
+  --opacity-primary-10: #1e5c3a1a;
+  --opacity-primary-20: #1e5c3a33;
+  --opacity-primary-30: #1e5c3a4d;
 }
 
 html.dark[data-club='holt'][data-brand='betonline'] {
-  --holt-primary: #a33d55;
-  --holt-primary-foreground: #fff8f7;
-  --holt-secondary: #5dbe8a;
-  --holt-secondary-foreground: #07140e;
-  --holt-tertiary: #d4b56e;
-  --holt-tertiary-foreground: #1c1416;
-  --background: #121014;
-  --foreground: #f6efe9;
-  --card: #1c1618;
-  --card-foreground: #f6efe9;
-  --popover: #1c1618;
-  --popover-foreground: #f6efe9;
+  --holt-primary: #276b46;
+  --holt-primary-foreground: #f3ead8;
+  --holt-secondary: #d4b56e;
+  --holt-secondary-foreground: #1c1713;
+  --holt-tertiary: #f3ead8;
+  --holt-tertiary-foreground: #1c1713;
+  --holt-quaternary: #c4b09a;
+  --background: #1c1713;
+  --foreground: #f3ead8;
+  --card: #26201b;
+  --card-foreground: #f3ead8;
+  --popover: #26201b;
+  --popover-foreground: #f3ead8;
   --primary: var(--holt-primary);
   --primary-foreground: var(--holt-primary-foreground);
-  --secondary: #1a2820;
-  --secondary-foreground: #b7e0c8;
-  --muted: #241e20;
-  --muted-foreground: #e4d5c8;
-  --accent: #2a2420;
-  --accent-foreground: #f6efe9;
-  --border: rgba(232, 214, 196, 0.28);
-  --success: #7dcea0;
-  --success-foreground: #07140e;
-  --destructive: #ff8d9a;
-  --destructive-foreground: #2a1014;
-  --warning: #e0b15a;
-  --warning-foreground: #1c1410;
-  --info: #8eb4d4;
-  --info-foreground: #0e1620;
-  --input: rgba(232, 214, 196, 0.28);
-  --ring: #e7a8b2;
-  --link: #e7a8b2;
-  --live: #ff8d9a;
-  --live-foreground: #2a1014;
-  --header: #1c0e12;
-  --header-inverted: #1c0e12;
-  --footer: #1c0e12;
-  --footer-inverted: #1c0e12;
-  --foreground-inverted: #f6efe9;
-  --secondary-foreground-inverted: #e8d7b0;
-  --muted-foreground-inverted: #e4d5c8;
+  --secondary: #2c261f;
+  --secondary-foreground: #f3ead8;
+  --muted: #2c261f;
+  --muted-foreground: #d9cdb8;
+  --accent: #322b24;
+  --accent-foreground: #f3ead8;
+  --border: rgba(243, 234, 216, 0.24);
+  --success: #8fbf9e;
+  --success-foreground: #122016;
+  --destructive: #d7a0a0;
+  --destructive-foreground: #2a1616;
+  --warning: #d4bc86;
+  --warning-foreground: #1c1713;
+  --info: #b7c6d2;
+  --info-foreground: #1c1713;
+  --input: rgba(243, 234, 216, 0.28);
+  --ring: #8fbf9e;
+  --link: #8fbf9e;
+  --live: #d7a0a0;
+  --live-foreground: #2a1616;
+  --header: #1c1713;
+  --header-inverted: #1c1713;
+  --footer: #1c1713;
+  --footer-inverted: #1c1713;
+  --foreground-inverted: #f3ead8;
+  --secondary-foreground-inverted: #d9cdb8;
+  --muted-foreground-inverted: #d9cdb8;
   --border-inverted: rgba(212, 181, 110, 0.32);
-  --surface-muted-1: #1c1618;
-  --surface-muted-2: #241e20;
-  --surface-muted-1-inverted: rgba(246, 239, 233, 0.1);
-  --sidebar-inverted: #1c0e12;
-  --sidebar-foreground-inverted: #f6efe9;
-  --sidebar-primary: #d4b56e;
-  --sidebar-primary-foreground: #1c1416;
-  --sidebar-accent-inverted: #2a161c;
-  --sidebar-border-inverted: rgba(212, 181, 110, 0.36);
+  --surface-muted-1: #26201b;
+  --surface-muted-2: #2c261f;
+  --surface-muted-1-inverted: rgba(243, 234, 216, 0.1);
+  --sidebar: #1c1713;
+  --sidebar-inverted: #1c1713;
+  --sidebar-foreground-inverted: #f3ead8;
+  --sidebar-primary: #276b46;
+  --sidebar-primary-foreground: #f3ead8;
+  --sidebar-accent-inverted: #2c261f;
+  --sidebar-border-inverted: rgba(212, 181, 110, 0.28);
   --vip-rewards: #d4b56e;
-  --vip-rewards-foreground: #1c1416;
-  --opacity-primary-10: #a33d551a;
-  --opacity-primary-20: #a33d5533;
-  --opacity-primary-30: #a33d554d;
+  --vip-rewards-foreground: #1c1713;
+  --opacity-primary-10: #276b461a;
+  --opacity-primary-20: #276b4633;
+  --opacity-primary-30: #276b464d;
 }
 
 .holt-mark {
@@ -129,7 +133,7 @@ html.dark[data-club='holt'][data-brand='betonline'] {
 
 .holt-mark-line {
   margin-top: 5px;
-  color: var(--holt-tertiary, #c4a15a);
+  color: var(--holt-secondary, #7a5c28);
   font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
   font-size: 10px;
   font-weight: 700;
@@ -194,7 +198,7 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
   font-style: italic;
   font-weight: 400;
   padding: 0 0.12em;
-  color: var(--holt-tertiary, #c4a15a);
+  color: var(--holt-secondary, #7a5c28);
   transform: translateY(0.02em);
 }
 
@@ -202,7 +206,7 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
   display: flex;
   align-items: baseline;
   justify-content: center;
-  color: #f7f1ea;
+  color: #f3ead8;
   font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
   font-size: 64px;
   line-height: 1;
@@ -211,8 +215,8 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
 .holt-loader-word {
   opacity: 0;
   transition:
-    transform 0.64s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.4s ease;
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.2s ease;
 }
 
 .holt-loader-left {
@@ -223,7 +227,8 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
   transform: translateX(-0.55em);
 }
 
-.holt-loader[data-phase='revealing'] .holt-loader-word {
+.holt-loader[data-phase='revealing'] .holt-loader-word,
+.holt-loader[data-phase='finishing'] .holt-loader-word {
   opacity: 1;
   transform: translateX(0);
 }
@@ -231,6 +236,8 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
 .holt-loader-amp {
   position: relative;
   z-index: 1;
+  display: inline-block;
+  overflow: hidden;
   padding: 0 0.08em;
   color: #d4b56e;
   font-style: italic;
@@ -238,44 +245,68 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
 
 .holt-loader-wave {
   position: absolute;
-  left: 50%;
-  top: 18%;
-  width: 2.35em;
-  height: 0.72em;
-  overflow: visible;
-  transform: translate(-50%, -50%);
+  inset: -55%;
   pointer-events: none;
-}
-
-.holt-loader-wave path {
-  fill: none;
-  stroke: #e8d7b0;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-dasharray: 140;
-  stroke-dashoffset: 140;
-  animation: holt-wave-draw 1.2s ease-in-out infinite;
-}
-
-.holt-loader[data-phase='revealing'] .holt-loader-wave {
+  background: linear-gradient(
+    135deg,
+    transparent 38%,
+    rgba(243, 234, 216, 0.05) 46%,
+    rgba(255, 248, 232, 0.92) 50%,
+    rgba(243, 234, 216, 0.05) 54%,
+    transparent 62%
+  );
+  filter: blur(7px);
   opacity: 0;
-  transition: opacity 0.28s ease;
+  transform: translate(-72%, 72%);
+  animation: holt-blur-wave 1s ease-in-out infinite;
 }
 
-.holt-loader[data-phase='revealing'] .holt-loader-wave path {
+.holt-loader[data-phase='revealing'] .holt-loader-wave,
+.holt-loader[data-phase='finishing'] .holt-loader-wave {
   animation: none;
+  opacity: 0;
 }
 
-@keyframes holt-wave-draw {
-  0% { stroke-dashoffset: 140; }
-  72% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 0; opacity: 0.45; }
+.holt-loader[data-phase='finishing'] {
+  animation: holt-glow-tilt 0.8s ease-out;
+}
+
+@keyframes holt-blur-wave {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, 72%);
+  }
+  22% {
+    opacity: 0.95;
+  }
+  78% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(72%, -72%);
+  }
+}
+
+@keyframes holt-glow-tilt {
+  0% {
+    filter: none;
+    transform: rotate(0deg);
+  }
+  42% {
+    filter: drop-shadow(0 0 16px rgba(212, 181, 110, 0.9));
+    transform: rotate(-1.6deg);
+  }
+  100% {
+    filter: none;
+    transform: rotate(0deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .holt-loader-wave path {
+  .holt-loader-wave,
+  .holt-loader[data-phase='finishing'] {
     animation: none;
-    stroke-dashoffset: 0;
   }
 
   .holt-loader-word {
@@ -285,10 +316,20 @@ html[data-club='holt'] [data-name='sidebar-drawer'] [class*='bg-[var(--sidebar-p
 
 .holt-kicker {
   margin: 0;
-  color: var(--holt-secondary);
+  color: var(--holt-primary);
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+/* Portaled to body. Legacy rules force relative height, which drops the loader below the fold. */
+body > [data-name='full-page-loader'] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  width: 100% !important;
+  height: 100svh !important;
+  max-height: none !important;
 }
 
 /* Portaled to body. Legacy rules are carved out; this keeps the entrance on the viewport. */
@@ -307,13 +348,13 @@ body > [data-holt-splash] {
   inset: 0;
   z-index: 240;
   overflow: auto;
-  color: #f7f1ea;
-  background: #1c0e12;
+  color: #f3ead8;
+  background: #1c1713;
 }
 
 html:not(.dark) .holt-splash {
-  color: #1c1416;
-  background: #f5f2ee;
+  color: #2c241c;
+  background: #f4efe4;
 }
 
 .holt-splash-photo {
@@ -334,14 +375,14 @@ html:not(.dark) .holt-splash-photo {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(28, 14, 18, 0.62), rgba(28, 14, 18, 0.2) 48%, rgba(44, 16, 24, 0.46)),
-    linear-gradient(180deg, rgba(122, 36, 56, 0.16), rgba(28, 14, 18, 0.42));
+    linear-gradient(90deg, rgba(28, 23, 19, 0.62), rgba(28, 23, 19, 0.2) 48%, rgba(44, 36, 28, 0.46)),
+    linear-gradient(180deg, rgba(30, 92, 58, 0.16), rgba(28, 23, 19, 0.42));
 }
 
 html:not(.dark) .holt-splash-wash {
   background:
-    linear-gradient(90deg, rgba(245, 242, 238, 0.46), rgba(244, 234, 214, 0.16) 52%, rgba(44, 16, 24, 0.2)),
-    linear-gradient(180deg, rgba(245, 242, 238, 0.08), rgba(44, 16, 24, 0.14));
+    linear-gradient(90deg, rgba(244, 239, 228, 0.5), rgba(244, 234, 214, 0.16) 52%, rgba(44, 36, 28, 0.18)),
+    linear-gradient(180deg, rgba(244, 239, 228, 0.08), rgba(44, 36, 28, 0.12));
 }
 
 .holt-theme {
@@ -353,15 +394,15 @@ html:not(.dark) .holt-splash-wash {
   padding: 0 12px;
   border: 1px solid rgba(212, 181, 110, 0.42);
   border-radius: 8px;
-  background: rgba(28, 14, 18, 0.5);
-  color: #f7f1ea;
+  background: rgba(28, 23, 19, 0.5);
+  color: #f3ead8;
   font-size: 12px;
 }
 
 html:not(.dark) .holt-theme {
-  border-color: #d0c0bc;
-  background: rgba(255, 252, 250, 0.88);
-  color: #1c1416;
+  border-color: #cbbba4;
+  background: rgba(250, 246, 238, 0.9);
+  color: #2c241c;
 }
 
 .holt-splash-stage {
@@ -393,19 +434,19 @@ html:not(.dark) .holt-theme {
   border: 1px solid transparent;
   border-radius: 16px;
   background:
-    linear-gradient(165deg, rgba(42, 22, 28, 0.94), rgba(28, 16, 20, 0.9) 52%, rgba(18, 12, 14, 0.92)) padding-box,
-    linear-gradient(135deg, rgba(212, 181, 110, 0.94), rgba(122, 36, 56, 0.55) 46%, rgba(212, 181, 110, 0.88)) border-box;
+    linear-gradient(165deg, rgba(38, 32, 27, 0.94), rgba(28, 23, 19, 0.9) 52%, rgba(22, 18, 15, 0.92)) padding-box,
+    linear-gradient(135deg, rgba(212, 181, 110, 0.94), rgba(39, 107, 70, 0.55) 46%, rgba(212, 181, 110, 0.88)) border-box;
   box-shadow:
-    inset 0 1px 0 rgba(247, 241, 234, 0.12),
+    inset 0 1px 0 rgba(243, 234, 216, 0.12),
     0 24px 60px rgba(0, 0, 0, 0.32);
-  color: #f7f1ea;
+  color: #f3ead8;
 }
 
 html:not(.dark) .holt-card {
   background:
-    linear-gradient(165deg, rgba(255, 252, 250, 0.97), rgba(255, 252, 250, 0.95) 55%, rgba(244, 234, 214, 0.94)) padding-box,
-    linear-gradient(135deg, #d4b56e, #7a2438 48%, #c4a15a) border-box;
-  color: #1c1416;
+    linear-gradient(165deg, rgba(250, 246, 238, 0.97), rgba(250, 246, 238, 0.95) 55%, rgba(244, 239, 228, 0.94)) padding-box,
+    linear-gradient(135deg, #d4b56e, #1e5c3a 48%, #c4a15a) border-box;
+  color: #2c241c;
   box-shadow:
     inset 0 1px 0 rgba(255, 252, 250, 0.92),
     0 24px 60px rgba(44, 16, 24, 0.16);
@@ -438,8 +479,8 @@ html:not(.dark) .holt-card {
 }
 
 html:not(.dark) .holt-card input {
-  border-color: #d0c0bc;
-  background: #fffcfa;
+  border-color: #cbbba4;
+  background: #faf6ee;
 }
 
 .holt-card input[readonly] {
@@ -447,12 +488,12 @@ html:not(.dark) .holt-card input {
 }
 
 .holt-card input:focus {
-  outline: 1px solid var(--holt-primary, #a33d55);
+  outline: 1px solid var(--holt-primary, #276b46);
   outline-offset: 1px;
 }
 
 html:not(.dark) .holt-card input:focus {
-  outline-color: #7a2438;
+  outline-color: #1e5c3a;
 }
 
 .holt-primary {
@@ -461,15 +502,15 @@ html:not(.dark) .holt-card input:focus {
   margin-top: 6px;
   border: 0;
   border-radius: 8px;
-  background: var(--holt-primary, #a33d55);
-  color: var(--holt-primary-foreground, #fff8f7);
+  background: var(--holt-primary, #276b46);
+  color: var(--holt-primary-foreground, #f3ead8);
   font-size: 14px;
   font-weight: 600;
 }
 
 html:not(.dark) .holt-primary {
-  background: #7a2438;
-  color: #fbf7f5;
+  background: #1e5c3a;
+  color: #f7f3ea;
 }
 
 .holt-aside {
@@ -492,11 +533,11 @@ html:not(.dark) .holt-primary {
   margin: 0 0 16px;
   font-size: 13px;
   line-height: 1.5;
-  color: #e4d5c8;
+  color: #d9cdb8;
 }
 
 html:not(.dark) .holt-disclaimer {
-  color: #3d3436;
+  color: #5a4a3a;
 }
 
 .holt-error {
@@ -505,15 +546,15 @@ html:not(.dark) .holt-disclaimer {
   border: 1px solid color-mix(in srgb, var(--destructive) 55%, transparent);
   border-left: 3px solid var(--destructive);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--destructive) 14%, #fffcfa);
-  color: #8e1c30;
+  background: color-mix(in srgb, var(--destructive) 14%, #faf6ee);
+  color: #7a3e3e;
   font-size: 13px;
   font-weight: 600;
 }
 
 html.dark .holt-error {
-  background: color-mix(in srgb, var(--destructive) 18%, #1c1618);
-  color: #ffd0d6;
+  background: color-mix(in srgb, var(--destructive) 18%, #26201b);
+  color: #efc8c8;
 }
 
 .holt-ok {
@@ -522,14 +563,18 @@ html.dark .holt-error {
 }
 
 html.dark .holt-ok {
-  color: #b7e0c8;
+  color: #b7d4c2;
 }
 
-/* Gold marks the open room. Claret sits too close to the claret header. */
+html.dark .holt-kicker,
+html.dark .holt-going-list time {
+  color: var(--link);
+}
+
 html[data-club='holt'] header nav a[data-state='active'],
 html[data-club='holt'] header nav button[data-state='active'] {
-  background: var(--holt-tertiary) !important;
-  color: var(--holt-tertiary-foreground) !important;
+  background: var(--holt-primary) !important;
+  color: var(--holt-primary-foreground) !important;
 }
 
 .holt-home {
@@ -599,8 +644,8 @@ html[data-club='holt'] header nav button[data-state='active'] {
 html[data-club='holt'] .holt-book .bg-card {
   border: 1px solid transparent;
   background:
-    linear-gradient(165deg, #fffcfa 0%, #fbf7f4 46%, #f4ead6 100%) padding-box,
-    linear-gradient(135deg, #c4a15a 0%, #7a2438 42%, #d4b56e 70%, #1f5c40 100%) border-box;
+    linear-gradient(165deg, #faf6ee 0%, #f7f3ea 46%, #efe6d4 100%) padding-box,
+    linear-gradient(135deg, #c4a15a 0%, #1e5c3a 42%, #d4b56e 70%, #5c4634 100%) border-box;
   box-shadow:
     inset 0 1px 0 rgba(255, 252, 250, 0.88),
     0 10px 22px rgba(44, 16, 24, 0.08);
@@ -612,8 +657,8 @@ html.dark .holt-meeting-card,
 html.dark .holt-going-list a,
 html.dark[data-club='holt'] .holt-book .bg-card {
   background:
-    linear-gradient(165deg, #261c20 0%, #1c1618 50%, #141014 100%) padding-box,
-    linear-gradient(135deg, rgba(212, 181, 110, 0.86), rgba(217, 137, 150, 0.42) 44%, rgba(93, 190, 138, 0.55) 72%, rgba(212, 181, 110, 0.78)) border-box;
+    linear-gradient(165deg, #2c261f 0%, #26201b 50%, #1c1713 100%) padding-box,
+    linear-gradient(135deg, rgba(212, 181, 110, 0.86), rgba(39, 107, 70, 0.5) 44%, rgba(196, 176, 154, 0.45) 72%, rgba(212, 181, 110, 0.78)) border-box;
   box-shadow:
     inset 0 1px 0 rgba(246, 239, 233, 0.08),
     0 12px 26px rgba(0, 0, 0, 0.28);
@@ -795,7 +840,7 @@ html.dark .holt-going-list a:hover {
 }
 
 .holt-going-list time {
-  color: var(--holt-secondary);
+  color: var(--holt-primary);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -813,11 +858,11 @@ html.dark .holt-going-list a:hover {
 }
 
 html[data-club='holt']:not(.dark) .shell-scroll {
-  scrollbar-color: rgba(122, 36, 56, 0.38) transparent;
+  scrollbar-color: rgba(30, 92, 58, 0.38) transparent;
 }
 
 html[data-club='holt']:not(.dark) .shell-scroll::-webkit-scrollbar-thumb {
-  background: rgba(122, 36, 56, 0.38);
+  background: rgba(30, 92, 58, 0.38);
 }
 
 html[data-club='holt'] .text-success {
@@ -832,9 +877,16 @@ html[data-club='holt'] .text-warning {
   color: var(--warning) !important;
 }
 
-/* Dark primary is a fill. Text that names the primary uses the lighter rose. */
+/* Dark primary is a fill. Text that names the primary uses the lighter forest. */
 html.dark[data-club='holt'] .text-primary {
   color: var(--link) !important;
+}
+
+/* Light chrome now shares the papyrus ground, so the old white controls need brown edges. */
+html[data-club='holt']:not(.dark) header .shell-chrome-btn,
+html[data-club='holt']:not(.dark) header [data-shell-balance] {
+  border-color: #cbbba4 !important;
+  color: #2c241c;
 }
 
 .holt-meeting-card img {

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { ShellProvider } from './shell-context'
 import { VipLevelUpModal } from './vip-level-up-modal'
 import { HoltSplash } from './holt-splash'
+import { HoltHomeArrival } from './holt-home-arrival'
 import { HoltRouteWarmup } from './holt-route-warmup'
 
 /**
@@ -17,6 +18,7 @@ export function SiteShellRoot({ children }: { children: ReactNode }) {
     <ShellProvider>
       {children}
       <HoltRouteWarmup />
+      <HoltHomeArrival />
       <HoltSplash />
       <VipLevelUpModal />
     </ShellProvider>

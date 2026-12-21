@@ -5,9 +5,10 @@ import { useEffect } from 'react'
 const BOOT_ID = 'site-boot-loader'
 /** At least two full logo loops (duration 2400ms each). */
 const BOOT_MIN_MS = 4800
-/** One draw of the wave and a half over the ampersand, then the name opens. */
-const CLUB_BOOT_MIN_MS = 1200
-const CLUB_REVEAL_MS = 640
+/** Five blur waves of one second, then the name, then the glow. */
+const CLUB_BOOT_MIN_MS = 5000
+const CLUB_REVEAL_MS = 1600
+const CLUB_GLOW_MS = 800
 
 /**
  * Removes the static `#site-boot-loader` after first paint.
@@ -28,7 +29,7 @@ export function SiteArrivalLoader() {
     el.style.display = 'flex'
     el.style.alignItems = 'center'
     el.style.justifyContent = 'center'
-    el.style.background = '#121014'
+    el.style.background = '#1c1713'
     el.hidden = false
 
     const started = performance.now()
@@ -46,12 +47,15 @@ export function SiteArrivalLoader() {
         if (club && mark) mark.setAttribute('data-phase', 'revealing')
         const reveal = club ? CLUB_REVEAL_MS : 0
         window.setTimeout(() => {
-          el.classList.add('is-exiting')
-          el.style.opacity = '0'
-          el.style.transition = 'opacity 0.28s ease-out'
+          if (club && mark) mark.setAttribute('data-phase', 'finishing')
           window.setTimeout(() => {
-            el.remove()
-          }, 280)
+            el.classList.add('is-exiting')
+            el.style.opacity = '0'
+            el.style.transition = 'opacity 0.28s ease-out'
+            window.setTimeout(() => {
+              el.remove()
+            }, 280)
+          }, club ? CLUB_GLOW_MS : 0)
         }, reveal)
       }, wait)
     }
