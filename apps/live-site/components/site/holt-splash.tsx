@@ -65,7 +65,7 @@ export function HoltSplash() {
   return createPortal(
     <div className="holt-splash" data-holt-splash="">
       <img
-        src="/shell/auth/club/club-library.jpg"
+        src="/shell/auth/club/forain-horse-race.jpg"
         alt=""
         className="holt-splash-photo"
       />
@@ -83,7 +83,6 @@ export function HoltSplash() {
       <div className="holt-splash-stage">
         <div className="holt-splash-brand">
           <HoltMark size="lg" />
-          <p className="holt-kicker">Private betting</p>
           <p className="holt-brand-line">
             A book for racing, and for the classic tables.
           </p>

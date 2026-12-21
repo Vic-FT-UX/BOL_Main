@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
-/** Holt & Co. wordmark. The ampersand is italic, and joins the two names. */
+/** Holt & Co. wordmark. The ampersand is brass, and Private betting sits with the name. */
 export function HoltMark({
   className,
   size = 'md',
@@ -21,13 +21,16 @@ export function HoltMark({
   return (
     <Link
       href="/"
-      aria-label="Holt and Co. home"
+      aria-label="Holt and Co. Private betting, home"
       onClick={() => onNavigate?.()}
-      className={cn('holt-mark inline-flex shrink-0 items-baseline', scale, className)}
+      className={cn('holt-mark inline-flex shrink-0 flex-col items-start', className)}
     >
-      <span>Holt</span>
-      <span className="holt-mark-amp">&</span>
-      <span>Co.</span>
+      <span className={cn('inline-flex items-baseline', scale)}>
+        <span>Holt</span>
+        <span className="holt-mark-amp">&</span>
+        <span>Co.</span>
+      </span>
+      <span className={cn('holt-mark-line', size === 'lg' && 'holt-mark-line-lg')}>Private betting</span>
     </Link>
   )
 }

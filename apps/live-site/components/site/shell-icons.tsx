@@ -293,7 +293,7 @@ export function ShellLogo({
   return (
     <Link
       href="/"
-      aria-label="Holt and Co. home"
+      aria-label="Holt and Co. Private betting, home"
       className={cn(
         'holt-mark relative flex h-8 w-full items-center justify-center text-[var(--foreground-inverted)]',
         className,
@@ -305,13 +305,16 @@ export function ShellLogo({
     >
       <span
         className={cn(
-          'inline-flex items-baseline text-[18px] leading-none transition-opacity duration-200 ease-out',
+          'inline-flex flex-col items-center text-[18px] leading-none transition-opacity duration-200 ease-out',
           expanded ? 'relative opacity-100' : 'pointer-events-none absolute opacity-0',
         )}
       >
-        <span>Holt</span>
-        <span className="holt-mark-amp">&</span>
-        <span>Co.</span>
+        <span className="inline-flex items-baseline">
+          <span>Holt</span>
+          <span className="holt-mark-amp">&</span>
+          <span>Co.</span>
+        </span>
+        <span className="holt-mark-line">Private betting</span>
       </span>
       <span
         className={cn(

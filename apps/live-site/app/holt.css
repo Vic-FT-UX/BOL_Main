@@ -79,6 +79,23 @@ html.dark[data-club='holt'][data-brand='betonline'] {
   text-decoration: none;
 }
 
+.holt-mark-line {
+  margin-top: 5px;
+  color: #c4a574;
+  font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.holt-mark-line-lg {
+  margin-top: 14px;
+  font-size: 15px;
+  letter-spacing: 0.34em;
+}
+
 header .holt-mark {
   color: var(--foreground-inverted);
 }
@@ -256,20 +273,20 @@ html:not(.dark) .holt-splash {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 18% 72%;
-  opacity: 0.52;
+  object-position: 42% 46%;
+  opacity: 0.94;
 }
 
 html:not(.dark) .holt-splash-photo {
-  opacity: 0.62;
+  opacity: 0.9;
 }
 
 .holt-splash-wash {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(22, 16, 12, 0.72), rgba(22, 16, 12, 0.28) 48%, rgba(22, 16, 12, 0.55)),
-    linear-gradient(180deg, rgba(42, 28, 18, 0.2), rgba(22, 16, 12, 0.55));
+    linear-gradient(90deg, rgba(22, 16, 12, 0.58), rgba(22, 16, 12, 0.18) 48%, rgba(22, 16, 12, 0.42)),
+    linear-gradient(180deg, rgba(42, 28, 18, 0.12), rgba(22, 16, 12, 0.38));
 }
 
 html:not(.dark) .holt-splash-wash {
@@ -313,13 +330,9 @@ html:not(.dark) .holt-theme {
   color: inherit;
 }
 
-.holt-splash-brand .holt-kicker {
-  margin-top: 18px;
-}
-
 .holt-brand-line {
   max-width: 22rem;
-  margin: 14px 0 0;
+  margin: 18px 0 0;
   font-family: var(--font-holt), 'Libre Baskerville', Palatino, serif;
   font-size: 18px;
   line-height: 1.45;
@@ -742,6 +755,10 @@ html[data-club='holt'] .text-destructive {
     align-content: start;
     gap: 28px;
     padding: 64px 20px 32px;
+  }
+
+  .holt-brand-line {
+    margin-top: 22px;
   }
 
   .holt-race-grid,
