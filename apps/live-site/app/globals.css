@@ -33,7 +33,7 @@
   display: flex !important;
   align-items: center;
   justify-content: center;
-  background: #1c1713;
+  background: #0c1f15;
   transition: opacity 0.28s ease-out;
 }
 #site-boot-loader.is-exiting {
@@ -2143,14 +2143,14 @@ body > div:not([data-holt-splash]):not([data-name='full-page-loader']):not([data
 
 html.dark [data-auth-club][data-brand='betonline'],
 [data-auth-club][data-brand='betonline'].dark {
-  --primary: #276b46;
-  --primary-foreground: #f3ead8;
+  --primary: #2e784e;
+  --primary-foreground: #f7f3ea;
   --muted-foreground: #d9cdb8;
   --border: rgba(243, 234, 216, 0.24);
   --input: rgba(243, 234, 216, 0.28);
   --ring: #8fbf9e;
   --foreground: #f3ead8;
-  --background: #1c1713;
+  --background: #0c1f15;
 }
 
 [data-auth-modal] {
@@ -2169,7 +2169,7 @@ html.dark [data-auth-club][data-brand='betonline'],
 }
 
 html.dark [data-auth-modal] {
-  background-color: #1c1713 !important;
+  background-color: #0c1f15 !important;
   color: #f3ead8 !important;
   border-color: rgba(212, 181, 110, 0.4) !important;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55) !important;
@@ -2192,7 +2192,7 @@ html.dark [data-auth-club] .auth-club-scrim {
 }
 
 html.dark [data-auth-modal] [data-auth-form] {
-  background-color: #26201b !important;
+  background-color: #173528 !important;
   color: #f3ead8 !important;
 }
 
@@ -2276,7 +2276,7 @@ html.dark [data-auth-modal] .auth-club-social {
 
 html.dark .auth-club-social-menu,
 .auth-club-social-menu.dark {
-  background: #26201b;
+  background: #173528;
   color: #f3ead8;
   border-color: rgba(232, 214, 196, 0.28);
 }
@@ -2287,8 +2287,8 @@ html.dark .auth-club-social-menu,
 }
 
 html.dark [data-auth-modal] .bg-primary {
-  background-color: #276b46 !important;
-  color: #f3ead8 !important;
+  background-color: #2e784e !important;
+  color: #f7f3ea !important;
 }
 
 .auth-club-brand-copy {
@@ -2308,11 +2308,11 @@ html.dark [data-auth-modal] .bg-primary {
 
 html.dark .auth-club-rules .bg-primary,
 .auth-club-rules.dark .bg-primary {
-  background-color: #276b46 !important;
+  background-color: #2e784e !important;
 }
 
 html.dark .auth-club-rules {
-  background: #26201b !important;
+  background: #173528 !important;
   color: #f3ead8 !important;
   border-color: rgba(232, 214, 196, 0.28) !important;
 }

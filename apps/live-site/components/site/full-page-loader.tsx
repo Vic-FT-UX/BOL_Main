@@ -69,7 +69,7 @@ export function FullPageLoader({ open }: { open: boolean }) {
       aria-label="Loading"
       className={cn(
         'pointer-events-auto fixed inset-0 z-[99999] flex items-center justify-center',
-        club ? 'bg-[#1c1713]' : 'bg-[var(--background,#1a1a1a)]',
+        club ? 'bg-[#0c1f15]' : 'bg-[var(--background,#1a1a1a)]',
       )}
     >
       {club ? (

@@ -126,7 +126,7 @@ export default async function RootLayout({
             alignItems: 'center',
             justifyContent: 'center',
             /* Dark-mode page bg — don’t wait for ThemeProvider / .dark class. */
-            background: '#1c1713',
+            background: '#0c1f15',
           }}
           dangerouslySetInnerHTML={{
             __html:

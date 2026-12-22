@@ -1,5 +1,6 @@
 /* Holt & Co. one palette.
    Primary forest, secondary old gold, tertiary papyrus, quaternary brown.
+   Dark rooms sit on a deeper green, distinct from the forest used for actions.
    Header, sidebar and footer share the main ground. */
 
 html[data-club='holt'][data-brand='betonline'] {
@@ -64,64 +65,64 @@ html[data-club='holt'][data-brand='betonline'] {
 }
 
 html.dark[data-club='holt'][data-brand='betonline'] {
-  --holt-primary: #276b46;
-  --holt-primary-foreground: #f3ead8;
+  --holt-primary: #2e784e;
+  --holt-primary-foreground: #f7f3ea;
   --holt-secondary: #d4b56e;
-  --holt-secondary-foreground: #1c1713;
+  --holt-secondary-foreground: #0c1f15;
   --holt-tertiary: #f3ead8;
-  --holt-tertiary-foreground: #1c1713;
+  --holt-tertiary-foreground: #0c1f15;
   --holt-quaternary: #c4b09a;
-  --background: #1c1713;
+  --background: #0c1f15;
   --foreground: #f3ead8;
-  --card: #26201b;
+  --card: #173528;
   --card-foreground: #f3ead8;
-  --popover: #26201b;
+  --popover: #173528;
   --popover-foreground: #f3ead8;
   --primary: var(--holt-primary);
   --primary-foreground: var(--holt-primary-foreground);
-  --secondary: #2c261f;
+  --secondary: #1a3b2c;
   --secondary-foreground: #f3ead8;
-  --muted: #2c261f;
+  --muted: #1a3b2c;
   --muted-foreground: #d9cdb8;
-  --accent: #322b24;
+  --accent: #214636;
   --accent-foreground: #f3ead8;
   --border: rgba(243, 234, 216, 0.24);
   --success: #8fbf9e;
-  --success-foreground: #122016;
+  --success-foreground: #0c1f15;
   --destructive: #d7a0a0;
   --destructive-foreground: #2a1616;
   --warning: #d4bc86;
-  --warning-foreground: #1c1713;
+  --warning-foreground: #0c1f15;
   --info: #b7c6d2;
-  --info-foreground: #1c1713;
+  --info-foreground: #0c1f15;
   --input: rgba(243, 234, 216, 0.28);
   --ring: #8fbf9e;
   --link: #8fbf9e;
   --live: #d7a0a0;
   --live-foreground: #2a1616;
-  --header: #1c1713;
-  --header-inverted: #1c1713;
-  --footer: #1c1713;
-  --footer-inverted: #1c1713;
+  --header: #0c1f15;
+  --header-inverted: #0c1f15;
+  --footer: #0c1f15;
+  --footer-inverted: #0c1f15;
   --foreground-inverted: #f3ead8;
   --secondary-foreground-inverted: #d9cdb8;
   --muted-foreground-inverted: #d9cdb8;
   --border-inverted: rgba(212, 181, 110, 0.32);
-  --surface-muted-1: #26201b;
-  --surface-muted-2: #2c261f;
+  --surface-muted-1: #173528;
+  --surface-muted-2: #1a3b2c;
   --surface-muted-1-inverted: rgba(243, 234, 216, 0.1);
-  --sidebar: #1c1713;
-  --sidebar-inverted: #1c1713;
+  --sidebar: #0c1f15;
+  --sidebar-inverted: #0c1f15;
   --sidebar-foreground-inverted: #f3ead8;
-  --sidebar-primary: #276b46;
-  --sidebar-primary-foreground: #f3ead8;
-  --sidebar-accent-inverted: #2c261f;
+  --sidebar-primary: #2e784e;
+  --sidebar-primary-foreground: #f7f3ea;
+  --sidebar-accent-inverted: #1a3b2c;
   --sidebar-border-inverted: rgba(212, 181, 110, 0.28);
   --vip-rewards: #d4b56e;
-  --vip-rewards-foreground: #1c1713;
-  --opacity-primary-10: #276b461a;
-  --opacity-primary-20: #276b4633;
-  --opacity-primary-30: #276b464d;
+  --vip-rewards-foreground: #0c1f15;
+  --opacity-primary-10: #2e784e1a;
+  --opacity-primary-20: #2e784e33;
+  --opacity-primary-30: #2e784e4d;
 }
 
 .holt-mark {
@@ -349,7 +350,7 @@ body > [data-holt-splash] {
   z-index: 240;
   overflow: auto;
   color: #f3ead8;
-  background: #1c1713;
+  background: #0c1f15;
 }
 
 html:not(.dark) .holt-splash {
@@ -434,8 +435,8 @@ html:not(.dark) .holt-theme {
   border: 1px solid transparent;
   border-radius: 16px;
   background:
-    linear-gradient(165deg, rgba(38, 32, 27, 0.94), rgba(28, 23, 19, 0.9) 52%, rgba(22, 18, 15, 0.92)) padding-box,
-    linear-gradient(135deg, rgba(212, 181, 110, 0.94), rgba(39, 107, 70, 0.55) 46%, rgba(212, 181, 110, 0.88)) border-box;
+    linear-gradient(165deg, rgba(23, 53, 40, 0.94), rgba(12, 31, 21, 0.9) 52%, rgba(10, 26, 18, 0.92)) padding-box,
+    linear-gradient(135deg, rgba(212, 181, 110, 0.94), rgba(46, 120, 78, 0.55) 46%, rgba(212, 181, 110, 0.88)) border-box;
   box-shadow:
     inset 0 1px 0 rgba(243, 234, 216, 0.12),
     0 24px 60px rgba(0, 0, 0, 0.32);
@@ -488,7 +489,7 @@ html:not(.dark) .holt-card input {
 }
 
 .holt-card input:focus {
-  outline: 1px solid var(--holt-primary, #276b46);
+  outline: 1px solid var(--holt-primary, #2e784e);
   outline-offset: 1px;
 }
 
@@ -502,8 +503,8 @@ html:not(.dark) .holt-card input:focus {
   margin-top: 6px;
   border: 0;
   border-radius: 8px;
-  background: var(--holt-primary, #276b46);
-  color: var(--holt-primary-foreground, #f3ead8);
+  background: var(--holt-primary, #2e784e);
+  color: var(--holt-primary-foreground, #f7f3ea);
   font-size: 14px;
   font-weight: 600;
 }
@@ -553,7 +554,7 @@ html:not(.dark) .holt-disclaimer {
 }
 
 html.dark .holt-error {
-  background: color-mix(in srgb, var(--destructive) 18%, #26201b);
+  background: color-mix(in srgb, var(--destructive) 18%, #173528);
   color: #efc8c8;
 }
 
@@ -657,8 +658,8 @@ html.dark .holt-meeting-card,
 html.dark .holt-going-list a,
 html.dark[data-club='holt'] .holt-book .bg-card {
   background:
-    linear-gradient(165deg, #2c261f 0%, #26201b 50%, #1c1713 100%) padding-box,
-    linear-gradient(135deg, rgba(212, 181, 110, 0.86), rgba(39, 107, 70, 0.5) 44%, rgba(196, 176, 154, 0.45) 72%, rgba(212, 181, 110, 0.78)) border-box;
+    linear-gradient(165deg, #1a3b2c 0%, #173528 50%, #0c1f15 100%) padding-box,
+    linear-gradient(135deg, rgba(212, 181, 110, 0.86), rgba(46, 120, 78, 0.5) 44%, rgba(196, 176, 154, 0.45) 72%, rgba(212, 181, 110, 0.78)) border-box;
   box-shadow:
     inset 0 1px 0 rgba(246, 239, 233, 0.08),
     0 12px 26px rgba(0, 0, 0, 0.28);
